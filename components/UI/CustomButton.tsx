@@ -20,7 +20,7 @@ export default function CustomButton({
     href,
 }: ButtonProps) {
     const baseStyles =
-        "font-manrope inline-flex items-center justify-center gap-3 rounded-full px-6 py-3 text-sm md:text-base font-semibold transition-all duration-200 cursor-pointer ";
+        "font-manrope inline-flex items-center justify-center gap-3 rounded-full h-12 px-6 text-lg tracking-[0.36px] font-semibold whitespace-nowrap transition-all duration-200 cursor-pointer ";
 
     const variants = {
         primary:
