@@ -4,18 +4,26 @@ import Image from "next/image";
 import CustomButton from "./UI/CustomButton";
 import { ArrowRight } from "lucide-react";
 import { useModal } from "./ModalContext";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 export default function Hero() {
     const { openModal } = useModal();
-    const [gifLoaded, setGifLoaded] = useState(false);
-    const gifRef = useRef<HTMLImageElement>(null);
+    const [videoReady, setVideoReady] = useState(false);
+    const videoRef = useRef<HTMLVideoElement>(null);
 
 
 
     useEffect(() => {
-        if (gifRef.current?.complete) setGifLoaded(true);
+        const video = videoRef.current;
+        if (!video) return;
+        // Visitors who ask their device for less motion keep the still image
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            video.pause();
+            return;
+        }
+        video.muted = true;
+        video.play().catch(() => {});
+        if (video.readyState >= 3) setVideoReady(true);
     }, []);
 
 
@@ -33,19 +41,21 @@ export default function Hero() {
                 className="absolute inset-0 z-0 object-cover object-center"
             />
 
-            {/* 2. GIF: sits on top, invisible until fully loaded, then fades in */}
-            <Image
-                ref={gifRef}
-                fill
-                alt=""
+            {/* 2. Video: sits on top, invisible until it can play, then fades in */}
+            <video
+                ref={videoRef}
+                muted
+                loop
+                playsInline
+                preload="auto"
                 aria-hidden="true"
-                unoptimized
-                sizes="100vw"
-                src="/landing_page_assets/hero.gif"
-                onLoad={() => setGifLoaded(true)}
-                className={`absolute inset-0 z-0 object-cover object-center transition-opacity duration-700 ${gifLoaded ? "opacity-100" : "opacity-0"
+                onPlaying={() => setVideoReady(true)}
+                className={`absolute inset-0 z-0 h-full w-full object-cover object-center transition-opacity duration-700 ${videoReady ? "opacity-100" : "opacity-0"
                     }`}
-            />
+            >
+                <source src="/landing_page_assets/hero.webm" type="video/webm" />
+                <source src="/landing_page_assets/hero.mp4" type="video/mp4" />
+            </video>
 
 
             <div className="bg-[#00000080] h-full w-full absolute inset-0 z-10  flex flex-col items-start justify-center px-4 md:px-16   " >
@@ -70,16 +80,13 @@ export default function Hero() {
                             Get Volume 1
                         </CustomButton>
 
-                        <Link
-                            href={"#impact"}
-                            className="w-full md:max-w-61.25 hidden md:block " >
-                            <CustomButton
-                                className="text-lg!"
-                                variant="outline">
-                                Explore the impact
-                                <ArrowRight size={18} strokeWidth={2} />
-                            </CustomButton>
-                        </Link>
+                        <CustomButton
+                            href="#impact"
+                            className="text-lg! hidden! md:inline-flex!"
+                            variant="outline">
+                            Explore the impact
+                            <ArrowRight size={18} strokeWidth={2} />
+                        </CustomButton>
                     </div>
 
                 </div>
