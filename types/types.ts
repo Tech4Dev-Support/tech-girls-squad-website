@@ -31,6 +31,7 @@ export interface Bring_it_to_life_data_interface {
     link_text: string,
     path: string,
     action?: "partner";
+    image_fit?: "contain" | "cover";
 }
 
 export interface Impact_Stat_interface {
