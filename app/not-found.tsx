@@ -1,6 +1,5 @@
 import CustomButton from "@/components/UI/CustomButton";
 import Image from "next/image";
-import Link from "next/link";
 
 
 
@@ -21,16 +20,14 @@ export default function NotFound() {
             </div>
 
             <div className=" w-full md:max-w-149.5 flex flex-col items-start gap-5 md:ap-8 " >
-                <h2 className="text-dark text-[28px] md:text-[56px] font-fredoka font-bold leading-[110%] " >Sorry, we couldn't find that page.</h2>
+                <h1 className="text-dark text-[28px] md:text-[56px] font-fredoka font-bold leading-[110%] " >Sorry, we couldn't find that page.</h1>
 
                 <p className="text-dark font-manrope font-normal text-[15px] md:text-lg " >
                     The link may be broken, or the page may have moved. Let's get you back to the story.</p>
 
-                <Link href={"/"} className="w-full! md:w-fit!" >
-                    <CustomButton className="w-full! md:w-fit!  text-lg!" >
-                        Back to Tech Girls Squad
-                    </CustomButton>
-                </Link>
+                <CustomButton href="/" className="w-full! md:w-fit!  text-lg!" >
+                    Back to Tech Girls Squad
+                </CustomButton>
             </div>
 
         </main>
