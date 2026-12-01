@@ -43,20 +43,16 @@ export default function BringItToLife() {
     return (
         <section
             ref={sectionRef}
-            className="bg-section px-6 md:px-16 pt-7 pb-10 md:pt-14 md:pb-20 flex items-center justify-center overflow-hidden "  >
+            className="bg-section px-6 md:px-16 pt-6 pb-14 md:pt-14 md:pb-20 flex justify-center overflow-hidden">
 
-
-
-            <div className=" bg-a flex flex-col items-start gap-6 md:gap-8 " >
-                <h2 className="font-fredoka text-base md:text-lg font-bold text-primary leading-[1.18]">
-                    How We Bring it to Life
+            <div className="w-full max-w-289.75 flex flex-col items-start gap-6">
+                <h2 className="font-manrope font-semibold text-base md:text-lg text-primary tracking-[0.02em] leading-[1.5] md:leading-[normal]">
+                    How we bring it to life
                 </h2>
 
-
                 <div
-                    ref={cardsRef} className=" mt-3
-                     flex flex-col items-start
-                    md:grid md:grid-cols-2 xl:grid-cols-3 place-items-center justify-items-center gap-9.5 "  >
+                    ref={cardsRef}
+                    className="w-full grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 md:gap-9.5">
                     {bring_it_to_life_data.map((data, i) => (
                         <div
                             key={i}
