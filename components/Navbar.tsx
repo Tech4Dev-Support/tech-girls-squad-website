@@ -84,6 +84,9 @@ export default function Navbar() {
                 {/* Menu button */}
                 <button
                     onClick={() => setShowMobileMenu((prev) => !prev)}
+                    aria-label={showMobileMenu ? "Close menu" : "Open menu"}
+                    aria-expanded={showMobileMenu}
+                    aria-controls="mobile-menu"
                     className="relative z-60 flex h-8 w-8 items-center justify-center md:hidden cursor-pointer"
                 >
                     {/* Top / first bar */}
@@ -127,6 +130,9 @@ export default function Navbar() {
 
             {/* Mobile menu  */}
             < div
+                id="mobile-menu"
+                // While closed, keep the menu out of the keyboard's Tab order
+                inert={!showMobileMenu}
                 className={`
         fixed top-0 left-0 w-full h-dvh z-40 md:hidden
         transition-all duration-300 ease-in-out shadow-[0px_8px_24px_0px_#00000026]
