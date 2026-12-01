@@ -1,5 +1,3 @@
-
-
 import CustomButton from "@/components/UI/CustomButton";
 import Image from "next/image";
 import Link from "next/link";
@@ -23,9 +21,9 @@ export default function Page() {
             </div>
 
             <div className=" w-full md:max-w-149.5 flex flex-col items-start gap-5 md:gap-8 " >
-                <h2 className="text-dark text-[28px] md:text-[56px] font-fredoka font-bold leading-[110%] " >
+                <h1 className="text-dark text-[28px] md:text-[56px] font-fredoka font-bold leading-[110%] " >
                     That payment didn't go through.
-                </h2>
+                </h1>
 
                 <p className="text-dark font-manrope font-normal text-base md:text-lg " >
                     No money has left your account. Please try again, or contact us at {" "}
@@ -39,19 +37,16 @@ export default function Page() {
 
                 <div className="flex items-center justify-start gap-4 " >
 
-                    <Link href={"/"} >
-                        <CustomButton>
-                            Try Again
-                        </CustomButton>
-                    </Link>
+                    <CustomButton href="/">
+                        Try Again
+                    </CustomButton>
 
-                    <Link href={"/"}  >
-                        <CustomButton
-                            className="border-dark! text-dark!"
-                            variant="outline" >
-                            Back to Tech Girls Squad
-                        </CustomButton>
-                    </Link>
+                    <CustomButton
+                        href="/"
+                        className="border-dark! text-dark!"
+                        variant="outline" >
+                        Back to Tech Girls Squad
+                    </CustomButton>
                 </div>
             </div>
 
