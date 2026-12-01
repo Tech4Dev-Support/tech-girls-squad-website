@@ -79,7 +79,8 @@ export default function GetCopyModal({ isOpen, onClose }: GetCopyModalProps) {
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       newErrors.email = "Invalid email address";
     }
-    if (!phone.trim()) newErrors.phone = "Enter a valid phone number";
+    const phoneDigits = phone.replace(/\D/g, "");
+    if (phoneDigits.length < 10 || phoneDigits.length > 15) newErrors.phone = "Enter a valid phone number";
     if (!selectedState) newErrors.state = "Please select a state";
     if (!selectedLga) newErrors.lga = "Please select an LGA";
     if (!deliveryAddress.trim()) newErrors.deliveryAddress = "Delivery address is required";
