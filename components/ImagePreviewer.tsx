@@ -1,4 +1,3 @@
-
 "use client"
 
 import { Gallery_Image_Type } from "@/types/types"
@@ -124,7 +123,11 @@ export default function ImagePreviewer({
     if (!selected_image_object) return null
 
     return (
-        <div className="w-full h-dvh fixed inset-0 bg-black/90 z-50 flex flex-col items-center justify-between py-3 px-[2%] md:px-[5%]">
+        <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Photo preview"
+            className="w-full h-dvh fixed inset-0 bg-black/90 z-50 flex flex-col items-center justify-between py-3 px-[2%] md:px-[5%]">
 
             {/* Background image */}
             <div
@@ -152,6 +155,8 @@ export default function ImagePreviewer({
 
                     <button
                         onClick={closeImage}
+                        aria-label="Close photo preview"
+                        autoFocus
                         className="text-white cursor-pointer size-12 flex items-center justify-center duration-200 transition-all hover:text-[#9E005D]"
                     >
                         <X size={24} />
@@ -163,6 +168,7 @@ export default function ImagePreviewer({
 
                     <button
                         onClick={goPrev}
+                        aria-label="Previous photo"
                         className="text-white cursor-pointer size-13 hidden md:flex items-center justify-center hover:text-[#9E005D]"
                     >
                         <ChevronLeft size={24} />
@@ -198,6 +204,7 @@ export default function ImagePreviewer({
 
                     <button
                         onClick={goNext}
+                        aria-label="Next photo"
                         className="text-white cursor-pointer size-13 hidden md:flex items-center justify-center hover:text-[#9E005D]"
                     >
                         <ChevronRight size={24} />
@@ -207,10 +214,13 @@ export default function ImagePreviewer({
                 {/* Thumbnails */}
                 <div className="w-full flex items-center justify-start overflow-x-auto hide-scrollbar pb-5 md:pb-2">
                     <div className="w-fit flex items-center justify-between gap-1 h-fit">
-                        {images.map((image) => (
-                            <div
+                        {images.map((image, i) => (
+                            <button
+                                type="button"
                                 onClick={() => setSelectedImage(image.id)}
                                 key={image.id}
+                                aria-label={`Show photo ${i + 1} of ${images.length}`}
+                                aria-current={selected_image_object.id === image.id ? "true" : undefined}
                                 className={`
                                     w-25 h-20 md:w-30 md:h-25
                                     border-[3px] rounded-sm cursor-pointer
@@ -228,7 +238,7 @@ export default function ImagePreviewer({
                                     width={500}
                                     className="w-full h-full object-center object-cover"
                                 />
-                            </div>
+                            </button>
                         ))}
                     </div>
                 </div>
