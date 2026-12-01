@@ -136,9 +136,9 @@ function PaymentCallbackContent() {
           <p className="text-dark font-manrope text-base md:text-lg">
             Your payment is taking a little longer than usual to confirm. Your
             reference is{" "}
-            <span className="text-primary font-semibold">{state.reference}</span>{" "}
-            — we&apos;ll email your confirmation once it clears, or you can
-            reach us at{" "}
+            <span className="text-primary font-semibold">{state.reference}</span>.
+            We&apos;ll email your confirmation once it clears. If you have any
+            questions, contact us at{" "}
             <a
               href="mailto:techgirlssquad@tech4dev.com"
               className="text-primary hover:underline"
@@ -148,9 +148,7 @@ function PaymentCallbackContent() {
             .
           </p>
           <div className="pt-2">
-            <Link href="/">
-              <CustomButton>Back to Tech Girls Squad</CustomButton>
-            </Link>
+            <CustomButton href="/">Back to Tech Girls Squad</CustomButton>
           </div>
         </div>
       </main>
@@ -182,11 +180,9 @@ function PaymentCallbackContent() {
               Reference: <span className="text-primary">{state.reference}</span>
             </p>
           )}
-          <Link href="/" className="w-full! md:w-fit!">
-            <CustomButton className="w-full! md:w-fit! text-lg!">
-              Back to Tech Girls Squad
-            </CustomButton>
-          </Link>
+          <CustomButton href="/" className="w-full! md:w-fit! text-lg!">
+            Back to Tech Girls Squad
+          </CustomButton>
           <p className="text-dark font-manrope font-normal text-[13px] md:text-base">
             Need help?{" "}
             <Link
@@ -264,11 +260,9 @@ function PaymentCallbackContent() {
             girls&rsquo; hands.
           </p>
 
-          <Link href="/" className="w-full! md:w-fit!">
-            <CustomButton className="w-full! md:w-fit! text-lg!">
-              Back to Tech Girls Squad
-            </CustomButton>
-          </Link>
+          <CustomButton href="/" className="w-full! md:w-fit! text-lg!">
+            Back to Tech Girls Squad
+          </CustomButton>
 
           <p className="text-dark font-manrope font-normal text-[13px] md:text-base">
             Need help?{" "}
@@ -364,11 +358,9 @@ function PaymentCallbackContent() {
             </div>
           </div>
 
-          <Link href="/" className="w-full! md:w-fit!">
-            <CustomButton className="w-full! md:w-fit! text-lg!">
-              Back to Tech Girls Squad
-            </CustomButton>
-          </Link>
+          <CustomButton href="/" className="w-full! md:w-fit! text-lg!">
+            Back to Tech Girls Squad
+          </CustomButton>
 
           <p className="text-dark font-manrope font-normal text-[13px] md:text-base">
             Need help?{" "}
@@ -439,11 +431,9 @@ function PaymentCallbackContent() {
           </div>
         </div>
 
-        <Link href="/" className="w-full! md:w-fit!">
-          <CustomButton className="w-full! md:w-fit! text-lg!">
-            Back to Tech Girls Squad
-          </CustomButton>
-        </Link>
+        <CustomButton href="/" className="w-full! md:w-fit! text-lg!">
+          Back to Tech Girls Squad
+        </CustomButton>
 
         <p className="text-dark font-manrope font-normal text-[13px] md:text-base">
           Need help?{" "}
