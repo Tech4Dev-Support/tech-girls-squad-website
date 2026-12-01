@@ -37,6 +37,19 @@ export default function SchoolModal({ isOpen, onClose }: SchoolModalProps) {
     }
   }, [isOpen]);
 
+  const resetForm = () => {
+    setSchoolName("");
+    setContactPerson("");
+    setRole("");
+    setEmail("");
+    setPhone("");
+    setNumCopiesInput("1");
+    setDeliveryAddress("");
+    setMessage("");
+    setAgreedPrivacy(false);
+    setErrors({});
+  };
+
   const validate = () => {
     const newErrors: Record<string, string> = {};
 
@@ -48,7 +61,8 @@ export default function SchoolModal({ isOpen, onClose }: SchoolModalProps) {
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       newErrors.email = "Invalid email address";
     }
-    if (!phone.trim()) newErrors.phone = "Enter a valid phone number";
+    const phoneDigits = phone.replace(/\D/g, "");
+    if (phoneDigits.length < 10 || phoneDigits.length > 15) newErrors.phone = "Enter a valid phone number";
     if (!deliveryAddress.trim()) newErrors.deliveryAddress = "Delivery address is required";
     if (!message.trim()) newErrors.message = "Please enter a message";
     if (!agreedPrivacy) newErrors.privacy = "You must agree to the Privacy Policy";
@@ -74,6 +88,7 @@ export default function SchoolModal({ isOpen, onClose }: SchoolModalProps) {
     });
 
     if (res.ok) {
+      resetForm();
       setIsSubmitted(true);
     }
 
@@ -88,8 +103,8 @@ export default function SchoolModal({ isOpen, onClose }: SchoolModalProps) {
         className="p-5! sm:px-8! sm:py-7!"
       >
         <EnquirySuccessCard
-          title="Thank you for order!"
-          subtitle="Your request has been received successfully"
+          title="Thank you for your enquiry!"
+          subtitle="Your enquiry has been received successfully"
           onClose={onClose}
         />
       </ModalWrapper>
