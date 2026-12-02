@@ -3,7 +3,8 @@ import { sendSchoolEnquiry, sendSchoolEnquiryConfirmation } from '@/lib/emailSer
 const str = (v: unknown): string => (typeof v === 'string' ? v.trim() : '');
 const isEmail = (v: string): boolean => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 
-const REQUIRED = ['schoolName', 'contactPerson', 'role', 'email', 'phone', 'numberOfCopies', 'deliveryAddress'] as const;
+// Role is no longer asked for on the form, but is still accepted if sent
+const REQUIRED = ['schoolName', 'contactPerson', 'email', 'phone', 'numberOfCopies', 'deliveryAddress'] as const;
 
 export async function POST(request: Request) {
   let body: Record<string, unknown>;
