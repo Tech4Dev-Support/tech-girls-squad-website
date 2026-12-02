@@ -15,7 +15,7 @@ function getResend(): Resend {
 
 const FROM = process.env.EMAIL_FROM as string;
 const ALERTS = process.env.EMAIL_ALERTS as string;
-const DISPATCH_DAYS = process.env.DISPATCH_DAYS || '5';
+export const DISPATCH_DAYS = process.env.DISPATCH_DAYS || '5';
 
 const firstName = (fullName = ''): string =>
   String(fullName ?? '').trim().split(/\s+/)[0] || 'there';
