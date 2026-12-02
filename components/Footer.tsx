@@ -41,20 +41,23 @@ export default function Footer() {
     }
 
 
+    const linkClasses = "w-fit text-left font-manrope font-semibold text-base text-background leading-[normal] whitespace-nowrap cursor-pointer hover:text-primary duration-200 ease-in-out transition-all"
+    const bottomText = "font-manrope font-normal text-sm lg:text-base tracking-[0.02em] leading-[normal] text-[#A5A5A5] lg:whitespace-nowrap"
+
     return (
-        <footer className="bg-dark px-3.25 pt-20 pb-10 flex  flex-col items-center justify-center gap-14 lg:gap-20  " >
+        <footer className="bg-dark pt-12 lg:pt-20 pb-8 lg:pb-16 flex flex-col gap-10 lg:gap-16">
 
             {/* top section  */}
-            <div className=" px-4 lg:px-16 flex flex-col lg:flex-row items-start justify-between gap-14 md:gap-28 w-full  " >
+            <div className="px-6 lg:px-16 flex flex-col lg:flex-row items-start gap-10 lg:gap-28 w-full">
 
-                <div className="w-full max-w-88  flex flex-col items-start gap-8  " >
-                    <Logo />
+                <div className="w-full lg:w-88 lg:shrink-0 flex flex-col items-start gap-5 lg:gap-8">
+                    <Logo className="w-[50.82px]" />
 
-                    <div className="space-y-6" >
-                        <p className=" text-base md:text-lg font-manrope text-background font-normal " >
+                    <div className="flex flex-col gap-4 lg:gap-6">
+                        <p className="font-manrope font-normal text-base lg:text-lg tracking-[0.02em] leading-[1.4] lg:leading-[normal] text-background">
                             An advocacy book by Tech4Dev, delivered through Women Techsters.</p>
 
-                        <div className=" w-fit flex items-center gap-2 " >
+                        <div className="w-fit flex items-center gap-2">
                             {footer_social_links.map((social_link, i) => {
 
                                 const Icon = social_link.icon
@@ -63,8 +66,8 @@ export default function Footer() {
                                     <Link
                                         aria-label={`Tech4DevHQ on ${social_link.name}`}
                                         target="_blank"
-                                        className="size-10 rounded-full shrink-0 bg-[#353535] flex items-center justify-center
-                                        "
+                                        rel="noopener noreferrer"
+                                        className="size-10 rounded-full shrink-0 bg-[#353535] flex items-center justify-center hover:bg-primary duration-200 ease-in-out transition-all"
                                         key={i}
                                         href={social_link.url} >
                                         <Icon />
@@ -75,15 +78,13 @@ export default function Footer() {
                     </div>
                 </div>
 
+                <div className="lg:w-21.25 lg:shrink-0 flex flex-col items-start gap-5 lg:gap-8">
+                    <h3 className="font-fredoka font-bold text-base text-background leading-[normal]">Explore</h3>
 
-
-                <div className="w-full max-w-21.25 flex flex-col items-start gap-8  ">
-                    <h3 className="text-base font-bold text-background font-fredoka "  >Explore</h3>
-
-                    <div className="w-full flex flex-col items-start gap-4 md:gap-6  ">
+                    <div className="flex flex-col items-start gap-4 lg:gap-6">
                         {footer_explore_data.map((data, i) => (
                             <Link
-                                className="text-sm md:text-base font-semibold text-background font-manrope hover:text-primary duration-200 ease-in-out transition-all "
+                                className={linkClasses}
                                 key={i}
                                 href={data.path} >
                                 {data.label}
@@ -92,93 +93,76 @@ export default function Footer() {
                     </div>
                 </div>
 
+                <div className="lg:w-33.75 lg:shrink-0 flex flex-col items-start gap-5 lg:gap-8">
+                    <h3 className="font-fredoka font-bold text-base text-background leading-[normal]">Get Involved</h3>
 
-
-                <div className="w-full max-w-33.75 flex flex-col items-start gap-8  ">
-                    <h3 className="text-base font-bold text-background font-fredoka "  >Get Involved</h3>
-
-                    <div className="w-full flex flex-col items-start gap-4 md:gap-6  ">
+                    <div className="flex flex-col items-start gap-4 lg:gap-6">
                         {footer_get_involved_data.map((data, i) => (
-                            <p
+                            <button
+                                type="button"
                                 onClick={() => handleClick(data.label)}
-                                className="text-sm md:text-base font-semibold text-background font-manrope
-                                 hover:text-primary duration-200 ease-in-out transition-all
-                                 cursor-pointer
-                                 "
+                                className={linkClasses}
                                 key={i} >
                                 {data.label}
-                            </p>
+                            </button>
                         ))}
                     </div>
                 </div>
 
+                <div className="w-full lg:w-81.25 lg:shrink-0 flex flex-col items-start gap-5 lg:gap-8">
+                    <h3 className="font-fredoka font-bold text-base text-background leading-[normal]">Connect</h3>
 
-
-
-                <div className="w-full max-w-81.25 flex flex-col items-start gap-8  ">
-                    <h3 className="text-base font-bold text-background font-fredoka "  >Connect</h3>
-
-                    <div className="w-full flex flex-col items-start gap-4 md:gap-6 font-manrope text-sm md:text-base text-background font-semibold  ">
-                        <p>7, Omo Ighodalo Street, Ogudu GRA,
+                    <div className="w-full flex flex-col items-start gap-4 lg:gap-6 font-manrope font-semibold text-[15px] lg:text-base leading-5 lg:leading-[1.4] text-background">
+                        <p>7, Omo Ighodalo Street, Ogudu GRA,<br />
                             Ogudu, Lagos, Nigeria</p>
 
-                        <p>No 9, Tema Street, Wuse Zone 6, Abuja,
+                        <p>No 9, Tema Street, Wuse Zone 6, Abuja,<br />
                             Nigeria</p>
 
-                        <p>110 W Randol Mill Road State 240 Arlington
+                        <p>110 W Randol Mill Road State 240 Arlington<br />
                             Texas 76011, USA</p>
 
                         <Link
                             href={"mailto:enquiries@tech4dev.com"}
-                            target="_blank"
-                            rel="noopener noreferrer"
                             className="hover:text-primary duration-200 ease-in-out transition-all"
                         >
                             enquiries@tech4dev.com</Link>
 
-
-                        <p
-                        >+234 913 315 1674</p>
+                        <a
+                            href="tel:+2349133151674"
+                            className="underline underline-offset-2 hover:text-primary duration-200 ease-in-out transition-all"
+                        >
+                            +234 913 315 1674</a>
                     </div>
                 </div>
 
-
-
             </div>
 
-
-
             {/* bottom section  */}
-            <div className=" w-full flex flex-col lg:flex-row lg:items-center justify-between
-              border-t-[0.5px] border-[#A5A5A5] pt-8 gap-5.5 md:gap-10 lg:gap-12.5 px-3.25
-               " >
+            <div className="mx-6 lg:mx-3.25 border-t-[0.5px] border-[#A5A5A5] pt-6 lg:pt-8
+                flex flex-col lg:flex-row lg:items-center lg:justify-center gap-3 lg:gap-12.5">
 
-                <h6 className=" text-sm md:text-base font-normal text-[#A5A5A5]  " >Expanding possibilities for African girls.</h6>
+                <p className={bottomText}>Expanding possibilities for African girls.</p>
 
-
-                <h6 className=" text-sm md:text-base font-normal text-[#A5A5A5]  ">
+                <p className={bottomText}>
                     Copyright © Technology for Social Change and Development Initiative
                     {" "}
                     {new Date().getFullYear()}
-                </h6>
+                </p>
 
-
-                <div className="w-fit flex flex-col md:flex-row md:items-center gap-2.5 "  >
-
-                    <Link href={"#"} className=" text-sm md:text-base font-normal text-[#A5A5A5] hover:text-primary duration-200 ease-in-out transition-all  "  >
-                        Privacy Policy .
+                <div className="w-fit flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-2">
+                    <Link href={"#"} className={`${bottomText} hover:text-primary duration-200 ease-in-out transition-all`}>
+                        Privacy Policy<span aria-hidden="true" className="hidden lg:inline"> .</span>
                     </Link>
 
-                    <Link href={"#"} className=" text-sm md:text-base font-normal text-[#A5A5A5] hover:text-primary duration-200 ease-in-out transition-all  " >
-                        Terms of Use .
+                    <Link href={"#"} className={`${bottomText} hover:text-primary duration-200 ease-in-out transition-all`}>
+                        Terms of Use<span aria-hidden="true" className="hidden lg:inline"> .</span>
                     </Link>
 
-                    <Link href={"#"} className=" text-sm md:text-base font-normal text-[#A5A5A5] hover:text-primary duration-200 ease-in-out transition-all " >
+                    <Link href={"#"} className={`${bottomText} hover:text-primary duration-200 ease-in-out transition-all`}>
                         Refund & Delivery Policy
                     </Link>
-
                 </div>
-
 
             </div>
 
