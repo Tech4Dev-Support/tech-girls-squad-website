@@ -66,21 +66,21 @@ export default function Stories() {
         <section
             id="the_books"
             ref={sectionRef}
-            className="scroll-mt-20 px-6 md:px-16 py-10 md:py-20 flex flex-col items-start md:gap-4 overflow-hidden"
+            className="scroll-mt-20 px-6 md:px-16 py-10 md:py-20 flex flex-col items-start gap-6 md:gap-12 overflow-hidden"
         >
-            <div ref={headerRef} className=" space-y-4 md:space-y-1.5 " >
-                <h2 className="font-fredoka text-2xl md:text-4xl lg:text-[44px] font-bold text-dark leading-[1.18]">
+            <div ref={headerRef} className="flex flex-col gap-4">
+                <h2 className="font-fredoka text-2xl md:text-4xl font-bold text-dark leading-[normal]">
                     Stories that spark curiosity and inspire possibility.
                 </h2>
 
-                <p className="font-manrope text-foreground text-base md:text-lg leading-relaxed">
+                <p className="font-manrope text-dark-gray text-base md:text-lg tracking-[0.02em] leading-[1.5] md:leading-[normal]">
                     Every Girl Deserves the Chance to Imagine a Different Future.
                 </p>
             </div>
 
             <div
                 ref={cardsRef}
-                className="w-full grid grid-cols-1 place-items-center justify-center gap-12 mt-10"
+                className="w-full flex flex-col gap-6 md:gap-12"
             >
                 {stories_data.map((story, i) => (
                     <div
