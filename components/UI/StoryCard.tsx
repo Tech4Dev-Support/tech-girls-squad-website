@@ -73,7 +73,7 @@ export default function StoryCard({ data }: StoryCardProps) {
                             onClick={() => openModal("school")}
                             variant="outline"
                             className="w-full md:w-55 border-dark! text-dark! text-base! md:text-lg!">
-                            Order for Your School
+                            Order for a School
                         </CustomButton>
                     </>) : (
                         <CustomButton

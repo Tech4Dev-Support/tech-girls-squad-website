@@ -18,7 +18,6 @@ interface SchoolModalProps {
 export default function SchoolModal({ isOpen, onClose }: SchoolModalProps) {
   const [schoolName, setSchoolName] = useState("");
   const [contactPerson, setContactPerson] = useState("");
-  const [role, setRole] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [numCopiesInput, setNumCopiesInput] = useState<string>("1");
@@ -40,7 +39,6 @@ export default function SchoolModal({ isOpen, onClose }: SchoolModalProps) {
   const resetForm = () => {
     setSchoolName("");
     setContactPerson("");
-    setRole("");
     setEmail("");
     setPhone("");
     setNumCopiesInput("1");
@@ -53,9 +51,8 @@ export default function SchoolModal({ isOpen, onClose }: SchoolModalProps) {
   const validate = () => {
     const newErrors: Record<string, string> = {};
 
-    if (!schoolName.trim()) newErrors.schoolName = "Please enter your school name.";
-    if (!contactPerson.trim()) newErrors.contactPerson = "Please enter contact person name.";
-    if (!role.trim()) newErrors.role = "Please enter your role.";
+    if (!schoolName.trim()) newErrors.schoolName = "Please enter the school's name.";
+    if (!contactPerson.trim()) newErrors.contactPerson = "Please enter your name.";
     if (!email.trim()) {
       newErrors.email = "Email address is required";
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -77,7 +74,6 @@ export default function SchoolModal({ isOpen, onClose }: SchoolModalProps) {
     const res = await postJson<{ success?: boolean }>("/api/forms/school", {
       schoolName: schoolName.trim(),
       contactPerson: contactPerson.trim(),
-      role: role.trim(),
       email: email.trim(),
       phone: phone.trim(),
       numberOfCopies: String(Math.max(1, numCopies)),
@@ -115,12 +111,12 @@ export default function SchoolModal({ isOpen, onClose }: SchoolModalProps) {
     <ModalWrapper
       isOpen={isOpen}
       onClose={onClose}
-      title="Order for Your School."
-      subtitle="Tell us about your school and how many copies you're looking for."
+      title="Order for a School."
+      subtitle="Tell us about the school and how many copies you're looking for."
     >
       <FormWrapper
         onSubmit={handleSubmit}
-        submitButtonText="Place your Order"
+        submitButtonText="Send Enquiry"
         isSubmitDisabled={!agreedPrivacy}
         showHoneypot
       >
@@ -137,32 +133,18 @@ export default function SchoolModal({ isOpen, onClose }: SchoolModalProps) {
           error={errors.schoolName}
         />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <FormInput
-            label="Contact person"
-            required
-            type="text"
-            name="contactPerson"
-            value={contactPerson}
-            onChange={(e) => {
-              setContactPerson(e.target.value);
-              if (errors.contactPerson) setErrors((prev) => ({ ...prev, contactPerson: "" }));
-            }}
-            error={errors.contactPerson}
-          />
-          <FormInput
-            label="Your role"
-            required
-            type="text"
-            name="role"
-            value={role}
-            onChange={(e) => {
-              setRole(e.target.value);
-              if (errors.role) setErrors((prev) => ({ ...prev, role: "" }));
-            }}
-            error={errors.role}
-          />
-        </div>
+        <FormInput
+          label="Your Name"
+          required
+          type="text"
+          name="contactPerson"
+          value={contactPerson}
+          onChange={(e) => {
+            setContactPerson(e.target.value);
+            if (errors.contactPerson) setErrors((prev) => ({ ...prev, contactPerson: "" }));
+          }}
+          error={errors.contactPerson}
+        />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <FormInput
@@ -211,7 +193,8 @@ export default function SchoolModal({ isOpen, onClose }: SchoolModalProps) {
         />
 
         <FormInput
-          label="Delivery Address"
+          id="input-delivery-address"
+          label="School's Delivery Address"
           required
           type="text"
           name="deliveryAddress"

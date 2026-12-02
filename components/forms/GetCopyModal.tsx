@@ -371,7 +371,7 @@ export default function GetCopyModal({ isOpen, onClose }: GetCopyModalProps) {
         <div className="pt-2">
           <FormToggle
             label="Gift a copy too?"
-            description="These copies go to girls or school libraries in need. To gift someone you know, choose “Someone else” above."
+            description="These copies go to girls or school libraries in need."
             checked={isGifted} 
             onChange={setIsGifted}
           />

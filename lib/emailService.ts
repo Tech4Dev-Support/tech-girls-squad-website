@@ -272,7 +272,7 @@ export async function sendSchoolEnquiry(params: {
     <p>
       School: ${esc(schoolName)}<br/>
       Contact person: ${esc(contactPerson)}<br/>
-      Role: ${esc(role)}<br/>
+      ${role ? `Role: ${esc(role)}<br/>` : ''}
       Email: ${esc(email)}<br/>
       Phone: ${esc(phone)}<br/>
       Number of copies: ${esc(numberOfCopies)}<br/>
