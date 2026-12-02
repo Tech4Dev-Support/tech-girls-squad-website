@@ -73,7 +73,8 @@ export async function GET(
       copiesForMe,
       copiesToGift,
       orderType,
-      dispatchDays: DISPATCH_DAYS
+      dispatchDays: DISPATCH_DAYS,
+      recipientName: (m.recipient as { full_name?: string } | null | undefined)?.full_name ?? null
     });
   } catch (error) {
     const e = error as { response?: { data?: unknown }; message?: string };

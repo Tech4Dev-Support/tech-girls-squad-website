@@ -57,6 +57,16 @@ const formatAddress = (address: Address | null | undefined): string | null => {
   return parts.length ? parts.join(', ') : null;
 };
 
+// Someone the buyer knows, who receives the posted copies
+interface Recipient {
+  fullName: string;
+  phone?: string | null;
+  email?: string | null;
+}
+
+// Plain text for subject lines (no HTML escaping, no line breaks)
+const plain = (s: unknown): string => String(s ?? '').replace(/[\r\n]+/g, ' ').trim();
+
 const FOOTER = `
   <hr style="border:none;border-top:1px solid #eee;margin:24px 0" />
   <p style="color:#666;font-size:13px;line-height:1.5">
@@ -74,26 +84,31 @@ export async function sendOrderConfirmation(params: {
   copiesToGift?: number;
   amount: number;
   address?: Address | null;
+  recipient?: Recipient | null;
 }) {
-  const { to, fullName, reference, copiesForMe = 0, copiesToGift = 0, amount, address } = params;
+  const { to, fullName, reference, copiesForMe = 0, copiesToGift = 0, amount, address, recipient } = params;
   const hasPersonal = copiesForMe > 0;
   const hasGift = copiesToGift > 0;
   const addr = formatAddress(address);
+  const forRecipient = hasPersonal && recipient ? recipient : null;
+
+  const deliveryHtml = forRecipient
+    ? `<p>Your copies for ${esc(forRecipient.fullName)} will be dispatched within ${esc(DISPATCH_DAYS)} working days${addr ? ` to:<br/>${addr}` : '.'}</p>
+       <p>We'll call ${esc(firstName(forRecipient.fullName))} on the number you gave us to arrange delivery.${forRecipient.email ? ` We've also emailed them to say a gift from you is on its way.` : ''}</p>`
+    : addr
+      ? `<p>Your copies will be dispatched within ${esc(DISPATCH_DAYS)} working days to:<br/>${addr}</p>`
+      : `<p>Your copies will be dispatched within ${esc(DISPATCH_DAYS)} working days. We'll be in touch to confirm your delivery address.</p>`;
 
   const html = `
     <p>Hi ${esc(firstName(fullName))},</p>
     <p>Thank you for your order.</p>
     <p>
       <strong>Order reference:</strong> ${esc(reference)}<br/>
-      ${hasPersonal ? `<strong>Copies for you:</strong> ${esc(copiesForMe)}<br/>` : ''}
+      ${hasPersonal ? `<strong>${forRecipient ? `Copies for ${esc(forRecipient.fullName)}` : 'Copies for you'}:</strong> ${esc(copiesForMe)}<br/>` : ''}
       ${hasGift ? `<strong>Copies gifted:</strong> ${esc(copiesToGift)}<br/>` : ''}
       <strong>Total paid:</strong> ₦${esc(naira(amount))}
     </p>
-    ${hasPersonal ? (
-      addr
-        ? `<p>Your copies will be dispatched within ${esc(DISPATCH_DAYS)} working days to:<br/>${addr}</p>`
-        : `<p>Your copies will be dispatched within ${esc(DISPATCH_DAYS)} working days. We'll be in touch to confirm your delivery address.</p>`
-    ) : ''}
+    ${hasPersonal ? deliveryHtml : ''}
     ${hasGift ? `<p>Your gifted copies will be placed with girls or school libraries that wouldn't otherwise have access. Thank you for that.</p>` : ''}
     <p>Any questions, just reply to this email.<br/>Thank you for helping more girls see themselves in technology.</p>
     ${FOOTER}
@@ -146,13 +161,47 @@ export async function sendOrderAlert(params: {
   email: string;
   phone?: string | null;
   address?: Address | null;
+  recipient?: Recipient | null;
   date?: Date;
 }) {
   const {
-    reference, copiesForMe = 0, copiesToGift = 0, amount, fullName, email, phone, address, date = new Date()
+    reference, copiesForMe = 0, copiesToGift = 0, amount, fullName, email, phone, address, recipient, date = new Date()
   } = params;
   const hasPersonal = copiesForMe > 0;
   const addr = formatAddress(address);
+  const forRecipient = hasPersonal && recipient ? recipient : null;
+
+  // Copies going to someone the buyer knows: lead with who to deliver to
+  if (forRecipient) {
+    const html = `
+    <p>
+      Reference: ${esc(reference)}<br/>
+      Date: ${esc(formatDate(date))}<br/>
+      Total paid: ₦${esc(naira(amount))}<br/>
+      Copies to post: ${esc(copiesForMe)} (a gift for someone the buyer knows)<br/>
+      Copies to gift: ${esc(copiesToGift)}
+    </p>
+    <p>
+      <strong>Deliver to:</strong> ${esc(forRecipient.fullName)}<br/>
+      Recipient phone: ${esc(forRecipient.phone)}<br/>
+      ${forRecipient.email ? `Recipient email: ${esc(forRecipient.email)}<br/>` : ''}
+      ${addr ? `Delivery address: ${addr}` : ''}
+    </p>
+    <p>
+      <strong>Paid by:</strong> ${esc(fullName)}<br/>
+      Buyer email: ${esc(email)}<br/>
+      ${phone ? `Buyer phone: ${esc(phone)}` : ''}
+    </p>
+  `;
+
+    return getResend().emails.send({
+      from: FROM,
+      to: ALERTS,
+      replyTo: email,
+      subject: `New order ${esc(reference)} · ${esc(copiesForMe)} to post, ${esc(copiesToGift)} to gift · deliver to ${plain(forRecipient.fullName)}`,
+      html
+    });
+  }
 
   const html = `
     <p>
@@ -319,6 +368,32 @@ export async function sendPartnerEnquiryConfirmation(params: {
     to,
     replyTo: ALERTS,
     subject: 'Thank you for reaching out to Tech Girls Squad',
+    html
+  });
+}
+
+// 10. Gift notice (the person the buyer sent copies to, only if the buyer gave their email)
+export async function sendRecipientNotice(params: {
+  to: string;
+  recipientName: string;
+  buyerName?: string;
+  copies: number;
+}) {
+  const { to, recipientName, buyerName, copies } = params;
+  const from = String(buyerName ?? '').trim() || 'Someone';
+  const copyWord = Number(copies) === 1 ? 'copy' : 'copies';
+  const html = `
+    <p>Hi ${esc(firstName(recipientName))},</p>
+    <p>${esc(from)} has sent you ${esc(copies)} ${copyWord} of <strong>Tech Girls Squad</strong>, a storybook from Tech4Dev that introduces girls to the world of technology.</p>
+    <p>Your ${copyWord === 'copy' ? 'book' : 'books'} will be dispatched within ${esc(DISPATCH_DAYS)} working days, and we'll call you to arrange delivery.</p>
+    <p>Any questions, just reply to this email.</p>
+    ${FOOTER}
+  `;
+  return getResend().emails.send({
+    from: FROM,
+    to,
+    replyTo: ALERTS,
+    subject: `${plain(from)} has sent you ${Number(copies) === 1 ? 'a copy' : `${plain(copies)} copies`} of Tech Girls Squad`,
     html
   });
 }

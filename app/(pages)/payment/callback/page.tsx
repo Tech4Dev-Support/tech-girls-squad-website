@@ -18,6 +18,7 @@ interface VerifyResponse {
   copiesToGift?: number;
   orderType?: "Purchase" | "Gift" | "Donation" | string;
   dispatchDays?: string;
+  recipientName?: string | null;
   error?: string;
 }
 
@@ -268,6 +269,10 @@ function PaymentCallbackContent() {
       ["Order number", displayReference],
       ["Copies", copiesForMe],
     ];
+    // Copies sent to someone the buyer knows
+    if (data.recipientName) {
+      rows.push(["Sending to", data.recipientName]);
+    }
     if (copiesToGift > 0) {
       rows.push(["Gifted copies", copiesToGift]);
       rows.push(["Goes to", "Girls or school libraries in need"]);

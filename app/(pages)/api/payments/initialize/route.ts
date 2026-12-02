@@ -29,6 +29,27 @@ interface InitializeBody {
   donationAmount?: number | string;
   consent?: boolean | string;
   idempotencyKey?: string;
+  forSomeoneElse?: boolean | string;
+  recipient?: { fullName?: unknown; phone?: unknown; email?: unknown } | null;
+}
+
+// Copies bought for someone the buyer knows: the buyer pays, we deliver to the
+// recipient. Returns null for a normal order, or an error message.
+function readRecipient(body: InitializeBody): { recipient: { full_name: string; phone: string; email: string | null } | null; error?: string } {
+  const wanted = body.forSomeoneElse === true || body.forSomeoneElse === 'true';
+  if (!wanted) return { recipient: null };
+
+  const r = body.recipient && typeof body.recipient === 'object' ? body.recipient : {};
+  const fullName = String(r.fullName ?? '').trim().slice(0, 120);
+  const phone = String(r.phone ?? '').trim().slice(0, 30);
+  const email = String(r.email ?? '').trim().slice(0, 254);
+  const phoneDigits = phone.replace(/\D/g, '');
+
+  if (!fullName) return { recipient: null, error: "Recipient's name is required" };
+  if (phoneDigits.length < 10 || phoneDigits.length > 15) return { recipient: null, error: "A valid phone number for the recipient is required" };
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { recipient: null, error: "Recipient's email is not valid" };
+
+  return { recipient: { full_name: fullName, phone, email: email || null } };
 }
 
 function readOrderFields(body: InitializeBody) {
@@ -117,6 +138,14 @@ export async function POST(request: Request) {
       orderType = copiesForMeN > 0 ? 'Purchase' : 'Gift';
     }
 
+    // Only applies to copies that are posted (not donations or gift-only orders)
+    const { recipient, error: recipientError } = !isDonation && hasPhysical
+      ? readRecipient(body)
+      : { recipient: null, error: undefined };
+    if (recipientError) {
+      return Response.json({ error: recipientError }, { status: 400 });
+    }
+
     const amountKobo = amountNaira * 100;
 
     if (idempotencyKey && idempotencyCache.has(idempotencyKey)) {
@@ -134,7 +163,8 @@ export async function POST(request: Request) {
       country: country || null,
       address: hasPhysical ? { line: addressLine, landmark, lga, state, country } : null,
       consent_given: true,
-      consent_timestamp: new Date().toISOString()
+      consent_timestamp: new Date().toISOString(),
+      ...(recipient ? { recipient } : {})
     };
 
     const paystackRes = await axios.post(

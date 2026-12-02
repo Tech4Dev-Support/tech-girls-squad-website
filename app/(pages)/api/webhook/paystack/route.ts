@@ -5,7 +5,8 @@ import {
   sendDonationConfirmation,
   sendOrderAlert,
   sendDonationAlert,
-  sendOpsAlert
+  sendOpsAlert,
+  sendRecipientNotice
 } from '@/lib/emailService';
 
 export const runtime = 'nodejs';
@@ -101,6 +102,16 @@ export async function POST(request: Request) {
     const isDonation = m.order_type === 'Donation';
     const amountNaira = amount / 100;
 
+    // Present only when the buyer sent the copies to someone they know
+    const r = m.recipient as { full_name?: unknown; phone?: unknown; email?: unknown } | null | undefined;
+    const recipient = r && typeof r === 'object' && r.full_name
+      ? {
+          fullName: String(r.full_name),
+          phone: r.phone ? String(r.phone) : null,
+          email: r.email ? String(r.email) : null
+        }
+      : null;
+
     if (!customer?.email) {
       await safeSend('missing-email-ops-alert', () =>
         sendOpsAlert({
@@ -137,7 +148,8 @@ export async function POST(request: Request) {
           copiesForMe: (m.copies_for_me as number | undefined) ?? 0,
           copiesToGift: (m.copies_to_gift as number | undefined) ?? 0,
           amount: amountNaira,
-          address: (m.address as { line?: string; landmark?: string; lga?: string; state?: string; country?: string } | null) || null
+          address: (m.address as { line?: string; landmark?: string; lga?: string; state?: string; country?: string } | null) || null,
+          recipient
         })
       );
       await safeSend('order-alert', () =>
@@ -149,9 +161,21 @@ export async function POST(request: Request) {
           fullName: m.full_name as string | undefined,
           email: customer.email!,
           phone: (m.phone_number as string | undefined) ?? null,
-          address: (m.address as { line?: string; landmark?: string; lga?: string; state?: string; country?: string } | null) || null
+          address: (m.address as { line?: string; landmark?: string; lga?: string; state?: string; country?: string } | null) || null,
+          recipient
         })
       );
+      const copiesForRecipient = (m.copies_for_me as number | undefined) ?? 0;
+      if (recipient?.email && copiesForRecipient > 0) {
+        await safeSend('recipient-notice', () =>
+          sendRecipientNotice({
+            to: recipient.email!,
+            recipientName: recipient.fullName,
+            buyerName: m.full_name as string | undefined,
+            copies: copiesForRecipient
+          })
+        );
+      }
     }
 
     return new Response('OK', { status: 200 });
