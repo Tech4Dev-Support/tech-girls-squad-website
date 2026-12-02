@@ -32,6 +32,12 @@ export default function GetCopyModal({ isOpen, onClose }: GetCopyModalProps) {
   const [giftNumCopiesInput, setGiftNumCopiesInput] = useState<string>("1");
   const [agreedPrivacy, setAgreedPrivacy] = useState(false);
 
+  // Buying for someone the buyer knows: the buyer pays, the recipient gets the book
+  const [forSomeoneElse, setForSomeoneElse] = useState(false);
+  const [recipientName, setRecipientName] = useState("");
+  const [recipientPhone, setRecipientPhone] = useState("");
+  const [recipientEmail, setRecipientEmail] = useState("");
+
   const numCopies = Math.max(1, parseInt(numCopiesInput, 10) || 1);
   const giftNumCopies = Math.max(1, parseInt(giftNumCopiesInput, 10) || 1);
 
@@ -85,6 +91,14 @@ export default function GetCopyModal({ isOpen, onClose }: GetCopyModalProps) {
     if (!selectedLga) newErrors.lga = "Please select an LGA";
     if (!deliveryAddress.trim()) newErrors.deliveryAddress = "Delivery address is required";
     if (!nearestLandmark.trim()) newErrors.nearestLandmark = "Nearest landmark is required";
+    if (forSomeoneElse) {
+      if (!recipientName.trim()) newErrors.recipientName = "Please enter the recipient's name.";
+      const recipientDigits = recipientPhone.replace(/\D/g, "");
+      if (recipientDigits.length < 10 || recipientDigits.length > 15) newErrors.recipientPhone = "Enter a valid phone number";
+      if (recipientEmail.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipientEmail.trim())) {
+        newErrors.recipientEmail = "Invalid email address";
+      }
+    }
     if (!agreedPrivacy) newErrors.privacy = "You must agree to the Privacy Policy";
 
     setErrors(newErrors);
@@ -110,6 +124,17 @@ export default function GetCopyModal({ isOpen, onClose }: GetCopyModalProps) {
       landmark: nearestLandmark.trim(),
       consent: true,
       idempotencyKey,
+      // Only sent when the copies are for someone else, so a normal order is unchanged
+      ...(forSomeoneElse
+        ? {
+            forSomeoneElse: true,
+            recipient: {
+              fullName: recipientName.trim(),
+              phone: recipientPhone.trim(),
+              email: recipientEmail.trim() || undefined,
+            },
+          }
+        : {}),
     });
   };
 
@@ -118,7 +143,7 @@ export default function GetCopyModal({ isOpen, onClose }: GetCopyModalProps) {
       isOpen={isOpen}
       onClose={onClose}
       title="Get Your Copy."
-      subtitle="Tell us where to send your book."
+      subtitle={forSomeoneElse ? "Tell us who it's for and where to send it." : "Tell us where to send your book."}
     >
       <FormWrapper
         onSubmit={handleSubmit}
@@ -143,6 +168,50 @@ export default function GetCopyModal({ isOpen, onClose }: GetCopyModalProps) {
           onStep={(delta) => setNumCopiesInput(String(Math.max(1, numCopies + delta)))}
           disableDecrement={numCopies <= 1}
         />
+
+        <fieldset className="w-full flex flex-col">
+          <legend className="font-manrope text-xs sm:text-base font-medium text-dark mb-1.5">
+            Who are these copies for?
+          </legend>
+          <div className="w-full grid grid-cols-2 gap-1.5 p-1.5 bg-section rounded-full">
+            {[
+              { value: false, label: "Me" },
+              { value: true, label: "Someone else" },
+            ].map((option) => (
+              <label
+                key={option.label}
+                className={`h-10 rounded-full flex items-center justify-center cursor-pointer select-none
+                  font-manrope font-semibold text-sm sm:text-base transition-all duration-200
+                  has-[:focus-visible]:ring-1 has-[:focus-visible]:ring-[#9E005D]
+                  ${forSomeoneElse === option.value ? "bg-white text-dark shadow-[0px_1px_3px_0px_#00000014]" : "text-foreground"}`}
+              >
+                <input
+                  type="radio"
+                  name="copiesFor"
+                  value={option.value ? "someone-else" : "me"}
+                  checked={forSomeoneElse === option.value}
+                  onChange={() => {
+                    setForSomeoneElse(option.value);
+                    if (!option.value) {
+                      setErrors((prev) => ({ ...prev, recipientName: "", recipientPhone: "", recipientEmail: "" }));
+                    }
+                  }}
+                  className="sr-only"
+                />
+                {option.label}
+              </label>
+            ))}
+          </div>
+          {forSomeoneElse && (
+            <p className="font-manrope text-xs sm:text-sm text-foreground mt-2">
+              Send copies to a friend, family member or school. You pay and get the receipt; we deliver to them.
+            </p>
+          )}
+        </fieldset>
+
+        {forSomeoneElse && (
+          <p className="font-manrope font-semibold text-sm sm:text-base text-dark pt-2">Your details</p>
+        )}
 
         <FormInput
           label="Name"
@@ -183,6 +252,60 @@ export default function GetCopyModal({ isOpen, onClose }: GetCopyModalProps) {
             error={errors.phone}
           />
         </div>
+
+        {forSomeoneElse && (
+          <div className="space-y-4 animate-fade-in">
+            <p className="font-manrope font-semibold text-sm sm:text-base text-dark pt-2">Recipient&apos;s details</p>
+
+            <FormInput
+              id="input-recipient-name"
+              label="Recipient's Name"
+              required
+              type="text"
+              name="recipientName"
+              value={recipientName}
+              onChange={(e) => {
+                setRecipientName(e.target.value);
+                if (errors.recipientName) setErrors((prev) => ({ ...prev, recipientName: "" }));
+              }}
+              error={errors.recipientName}
+            />
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <FormInput
+                id="input-recipient-phone"
+                label="Recipient's Phone No"
+                required
+                type="tel"
+                name="recipientPhone"
+                value={recipientPhone}
+                onChange={(e) => {
+                  setRecipientPhone(e.target.value);
+                  if (errors.recipientPhone) setErrors((prev) => ({ ...prev, recipientPhone: "" }));
+                }}
+                error={errors.recipientPhone}
+              />
+              <FormInput
+                id="input-recipient-email"
+                label="Recipient's Email (optional)"
+                type="email"
+                name="recipientEmail"
+                value={recipientEmail}
+                onChange={(e) => {
+                  setRecipientEmail(e.target.value);
+                  if (errors.recipientEmail) setErrors((prev) => ({ ...prev, recipientEmail: "" }));
+                }}
+                error={errors.recipientEmail}
+              />
+            </div>
+
+            <p className="font-manrope text-xs sm:text-sm text-foreground -mt-3">
+              If you add their email, we&apos;ll let them know a gift is on its way. Leave it blank to keep it a surprise.
+            </p>
+
+            <p className="font-manrope font-semibold text-sm sm:text-base text-dark pt-2">Recipient&apos;s delivery address</p>
+          </div>
+        )}
 
         <FormInput
           label="Country"
@@ -278,7 +401,7 @@ export default function GetCopyModal({ isOpen, onClose }: GetCopyModalProps) {
             font-manrope text-dark"> 
               <div className="flex items-center justify-between">
                 <span>
-                  Your copies: {numCopies} × ₦{PRICE_PER_COPY.toLocaleString()} 
+                  {forSomeoneElse ? "Copies for them" : "Your copies"}: {numCopies} × ₦{PRICE_PER_COPY.toLocaleString()} 
                 </span>
                 <span className="font-semibold">
                   ₦{(numCopies * PRICE_PER_COPY).toLocaleString()}
