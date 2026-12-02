@@ -25,6 +25,20 @@ export default function Navbar() {
         };
     }, []);
 
+    // A section link (#about, #impact and so on) does nothing when that
+    // section is already in the address bar, so a second click on the same
+    // menu, card or footer link would not move the page. Scroll it ourselves.
+    useEffect(() => {
+        const onClick = (e: MouseEvent) => {
+            const link = (e.target as Element | null)?.closest?.('a[href^="#"]');
+            const id = link?.getAttribute("href")?.slice(1);
+            if (!id || window.location.hash !== `#${id}`) return;
+            document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+        };
+        document.addEventListener("click", onClick);
+        return () => document.removeEventListener("click", onClick);
+    }, []);
+
     // Close the phone menu with the Escape key
     useEffect(() => {
         if (!showMobileMenu) return;
