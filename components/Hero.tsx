@@ -28,7 +28,7 @@ export default function Hero() {
 
 
     return (
-        <section className="w-full bg-background min-h-dvh relative"  >
+        <section className="w-full bg-background relative"  >
 
             {/* 1. Static poster: small, loads fast, shown immediately */}
             <Image
@@ -66,9 +66,10 @@ export default function Hero() {
 
             <div aria-hidden="true" className="bg-[#00000080] absolute inset-0 z-10" />
 
-            {/* Content. The top padding keeps the heading clear of the menu bar,
-                so on short laptop screens the hero grows instead of sliding under it. */}
-            <div className="relative z-20 w-full min-h-dvh flex flex-col items-start justify-center px-6 md:px-16 pt-20 pb-20 md:pt-32.5 md:pb-27" >
+            {/* Content. On larger screens the hero is exactly one screen tall: the
+                top padding keeps the heading below the menu bar, and the heading
+                shrinks on shorter screens so the buttons keep space beneath them. */}
+            <div className="relative z-20 w-full min-h-dvh md:h-dvh md:min-h-130 flex flex-col items-start justify-center px-6 md:px-16 pt-20 pb-20 md:pt-22.5 md:pb-[clamp(32px,calc(100dvh_-_693px),67px)]" >
 
 
                 <div className="w-full max-w-211 flex flex-col items-start gap-6 md:gap-8" >
@@ -76,8 +77,8 @@ export default function Hero() {
                     <div className="flex flex-col items-start gap-6" >
                         <h1
                             id="hero-heading"
-                            className="font-fredoka text-4xl md:text-7xl text-background font-bold leading-[normal] md:leading-20 " >What if the next great African Innovator is a{" "}
-                            <span className="inline-block bg-primary rounded-lg md:rounded-[14px] h-10.5 leading-10.5 px-1.5 -mx-1.5 md:h-19.5 md:leading-19.5 md:px-2 md:-mx-2" >girl</span>{" "}
+                            className="font-fredoka text-4xl md:text-[length:clamp(40px,9.5dvh,72px)] text-background font-bold leading-[normal] md:leading-[1.111] " >What if the next great African Innovator is a{" "}
+                            <span className="inline-block bg-primary rounded-lg md:rounded-[0.194em] h-10.5 leading-10.5 px-1.5 -mx-1.5 md:h-[1.083em] md:leading-[1.083em] md:px-[0.111em] md:-mx-[0.111em]" >girl</span>{" "}
                             who just needs the right story?</h1>
 
                         <p className=" max-w-174.5 font-manrope text-background text-lg font-medium tracking-[0.36px] " >Tech Girls Squad uses engaging stories to inspire girls to see themselves as future leaders in STEM.</p>
