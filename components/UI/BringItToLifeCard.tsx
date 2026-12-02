@@ -28,7 +28,7 @@ export default function BringItToLifeCard({ data }: BringItToLifeCardProps) {
     return (
         <div className="relative w-full h-full md:h-107 bg-background flex flex-col items-start rounded-3xl
          shadow-[0px_4px_4px_0px_#0000001A] overflow-hidden
-         hover:scale-105 duration-200 ease-in-out group">
+         transition-all duration-300 ease-out hover:-translate-y-4 hover:shadow-[0px_16px_32px_0px_#0000001F] group">
 
             <div className="relative h-47.5 md:h-50 w-full shrink-0 overflow-hidden bg-dark">
                 <Image
@@ -53,7 +53,7 @@ export default function BringItToLifeCard({ data }: BringItToLifeCardProps) {
                         className={linkClasses}
                     >
                         {data.link_text}
-                        <ArrowRight size={24} aria-hidden="true" />
+                        <ArrowRight size={24} strokeWidth={1.5} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-2" />
                     </button>
                 ) : (
                     <Link
@@ -61,7 +61,7 @@ export default function BringItToLifeCard({ data }: BringItToLifeCardProps) {
                         className={linkClasses}
                     >
                         {data.link_text}
-                        <ArrowRight size={24} aria-hidden="true" />
+                        <ArrowRight size={24} strokeWidth={1.5} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-2" />
                     </Link>
                 )}
             </div>
