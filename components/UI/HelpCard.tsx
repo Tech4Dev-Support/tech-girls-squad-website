@@ -36,7 +36,7 @@ export default function HelpCard({ data }: HelpCardProps) {
             />
 
             <div className="relative z-10 flex flex-col gap-2 lg:gap-8">
-                <h3 className="font-fredoka font-semibold text-xl text-dark leading-[normal] lg:font-manrope lg:font-bold lg:text-2xl">
+                <h3 className="font-fredoka font-semibold text-xl lg:text-2xl text-dark leading-[normal]">
                     {data.heading}
                 </h3>
                 <p className="font-manrope text-sm text-foreground leading-[1.5] lg:text-base lg:leading-[normal] lg:tracking-[0.02em]">
