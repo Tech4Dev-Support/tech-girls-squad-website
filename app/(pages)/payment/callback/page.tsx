@@ -17,7 +17,96 @@ interface VerifyResponse {
   copiesForMe?: number;
   copiesToGift?: number;
   orderType?: "Purchase" | "Gift" | "Donation" | string;
+  dispatchDays?: string;
   error?: string;
+}
+
+// Shared layout for the result pages: illustration on the left (on top on
+// phones), text on the right. Sizes follow the final Figma design.
+function ResultLayout({
+  image,
+  imageAlt,
+  imageClassName,
+  title,
+  children,
+}: {
+  image: string;
+  imageAlt: string;
+  imageClassName: string;
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <main className="min-h-dvh flex flex-col md:flex-row items-center justify-center gap-9 md:gap-16 px-6 py-10 md:px-16">
+      <div className="w-full md:w-140 shrink-0 flex items-center justify-center">
+        <Image
+          src={image}
+          alt={imageAlt}
+          width={1000}
+          height={1000}
+          sizes="(min-width: 768px) 560px, 260px"
+          className={`h-auto ${imageClassName}`}
+          priority
+        />
+      </div>
+
+      <div className="w-full md:w-135 shrink-0 flex flex-col items-center md:items-start text-center md:text-start">
+        <h1 className="text-black text-[28px] md:text-[56px] font-fredoka font-bold leading-[1.2]">
+          {title}
+        </h1>
+        {children}
+      </div>
+    </main>
+  );
+}
+
+function SentTo({ email }: { email: string }) {
+  if (!email) return null;
+  return (
+    <p className="mt-3 font-manrope text-[15px] md:text-lg leading-[1.5] text-black opacity-80">
+      We&apos;ve sent a confirmation to{" "}
+      <span className="text-primary">{email}</span>.
+    </p>
+  );
+}
+
+function SummaryCard({ rows }: { rows: [string, string | number][] }) {
+  return (
+    <div className="w-full mt-5 md:mt-6 bg-section rounded-2xl flex flex-col py-2 px-5 text-start">
+      {rows.map(([label, value], i) => (
+        <div
+          key={label}
+          className={`w-full flex items-center justify-between gap-4 py-3 font-manrope text-sm md:text-lg leading-[1.5]
+            ${i > 0 ? "border-t border-[#00000014]" : ""}`}
+        >
+          <span className="text-black/65 font-normal">{label}</span>
+          <span className="text-black font-semibold text-end">{value}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function BackAndHelp() {
+  return (
+    <>
+      <CustomButton href="/" className="w-full! md:w-fit! mt-5 md:mt-6">
+        Back to Tech Girls Squad
+      </CustomButton>
+
+      <p className="mt-5 md:mt-6 font-manrope text-[13px] md:text-base leading-[1.5] text-black opacity-65">
+        Need help?{" "}
+        <Link
+          target="_blank"
+          rel="noopener noreferrer"
+          href="mailto:techgirlssquad@tech4dev.com"
+          className="text-primary"
+        >
+          techgirlssquad@tech4dev.com
+        </Link>
+      </p>
+    </>
+  );
 }
 
 const POLL_INTERVAL_MS = 3000;
@@ -157,49 +246,26 @@ function PaymentCallbackContent() {
 
   if (state.kind === "error") {
     return (
-      <main className="h-dvh min-h-[560px] overflow-y-auto flex flex-col md:flex-row gap-4 sm:gap-6 md:gap-10 items-center justify-center py-5 px-4 md:py-10 md:px-14">
-        <div className="w-full flex-1 min-h-0 md:flex-none flex items-center justify-center max-w-[180px] sm:max-w-[220px] md:max-w-[420px] lg:max-w-[480px] max-h-[28dvh] sm:max-h-[32dvh] md:max-h-[70dvh]">
-          <Image
-            src="/payment-failed.png"
-            alt="Verification issue"
-            width={1000}
-            height={1000}
-            className="w-auto h-auto max-w-full max-h-full object-contain"
-            priority
-          />
-        </div>
-        <div className="w-full md:max-w-149.5 shrink-0 flex flex-col items-center md:items-start gap-3 sm:gap-4 md:gap-5 text-center md:text-start">
-          <h1 className="text-dark text-[28px] md:text-[56px] font-fredoka font-bold leading-[110%]">
-            We couldn&apos;t confirm that payment.
-          </h1>
-          <p className="text-dark font-manrope font-normal text-[15px] md:text-lg">
-            {state.message}
+      <ResultLayout
+        image="/payment-failed.png"
+        imageAlt=""
+        imageClassName="w-65 md:w-140 -mb-9 md:mb-0"
+        title="We couldn't confirm that payment."
+      >
+        <p className="mt-3 font-manrope text-[15px] md:text-lg leading-[1.5] text-black opacity-80">
+          {state.message}
+        </p>
+        {state.reference && (
+          <p className="mt-3 font-manrope text-[15px] md:text-lg leading-[1.5] text-black opacity-80">
+            Reference: <span className="text-primary">{state.reference}</span>
           </p>
-          {state.reference && (
-            <p className="text-dark font-manrope font-normal text-[15px] md:text-lg">
-              Reference: <span className="text-primary">{state.reference}</span>
-            </p>
-          )}
-          <CustomButton href="/" className="w-full! md:w-fit! text-lg!">
-            Back to Tech Girls Squad
-          </CustomButton>
-          <p className="text-dark font-manrope font-normal text-[13px] md:text-base">
-            Need help?{" "}
-            <Link
-              target="_blank"
-              rel="noopener noreferrer"
-              href="mailto:techgirlssquad@tech4dev.com"
-              className="text-primary"
-            >
-              techgirlssquad@tech4dev.com
-            </Link>
-          </p>
-        </div>
-      </main>
+        )}
+        <BackAndHelp />
+      </ResultLayout>
     );
   }
 
-  // Success states matching the updated /donation/success, /order, and /order/gift designs
+  // Success pages: Donation, Buy (with optional gifted copies) and Gift
   const { data } = state;
   const displayReference = data.reference || reference;
   const customerEmail = data.customer || "";
@@ -207,247 +273,78 @@ function PaymentCallbackContent() {
   const copiesToGift = Number(data.copiesToGift ?? 0);
   const amountNaira = Math.round(Number(data.amount ?? 0) / 100);
   const isDonation = data.orderType === "Donation";
+  // Same number of days as the confirmation email (DISPATCH_DAYS on the server)
+  const dispatchDays = data.dispatchDays || "5";
 
-  // 1. Donation success (matches /donation/success)
+  // 1. Donation
   if (isDonation) {
     return (
-      <main className="h-dvh min-h-[560px] overflow-y-auto flex flex-col md:flex-row gap-4 sm:gap-6 md:gap-10 items-center justify-center py-5 px-4 md:py-10 md:px-14">
-        <div className="w-full flex-1 min-h-0 md:flex-none flex items-center justify-center max-w-[180px] sm:max-w-[220px] md:max-w-[420px] lg:max-w-[480px] max-h-[28dvh] sm:max-h-[32dvh] md:max-h-[70dvh]">
-          <Image
-            src="/donation-success.png"
-            alt="donation success"
-            width={1000}
-            height={1000}
-            className="w-auto h-auto max-w-full max-h-full object-contain"
-            priority
-          />
-        </div>
-
-        <div className="w-full md:max-w-149.5 shrink-0 flex flex-col items-center md:items-start gap-3 sm:gap-4 md:gap-5 text-center md:text-start">
-          <h2 className="text-dark text-[28px] md:text-[56px] font-fredoka font-bold leading-[110%]">
-            Thank you for backing the next volume.
-          </h2>
-
-          {customerEmail && (
-            <p className="text-dark font-manrope font-normal text-[15px] md:text-lg">
-              We&apos;ve sent a confirmation to{" "}
-              <span className="text-primary">{customerEmail}.</span>
-            </p>
-          )}
-
-          <div className="w-full bg-section rounded-xl flex flex-col py-2 px-5 gap-1">
-            <div className="w-full flex items-center justify-between py-3">
-              <h5 className="text-sm md:text-lg text-dark font-normal">
-                Reference
-              </h5>
-              <h4 className="text-sm md:text-lg text-dark font-semibold">
-                {displayReference}
-              </h4>
-            </div>
-
-            <div className="w-full flex items-center justify-between border-t border-[#00000014] py-3">
-              <h5 className="text-sm md:text-lg text-dark font-normal">
-                Amount
-              </h5>
-              <h4 className="text-sm md:text-lg text-dark font-semibold">
-                ₦{amountNaira.toLocaleString()}
-              </h4>
-            </div>
-          </div>
-
-          <p className="text-dark font-manrope font-normal text-[15px] md:text-lg">
-            Your support helps us write the next volume and put it in more
-            girls&rsquo; hands.
-          </p>
-
-          <CustomButton href="/" className="w-full! md:w-fit! text-lg!">
-            Back to Tech Girls Squad
-          </CustomButton>
-
-          <p className="text-dark font-manrope font-normal text-[13px] md:text-base">
-            Need help?{" "}
-            <Link
-              target="_blank"
-              rel="noopener noreferrer"
-              href="mailto:techgirlssquad@tech4dev.com"
-              className="text-primary"
-            >
-              techgirlssquad@tech4dev.com
-            </Link>
-          </p>
-        </div>
-      </main>
-    );
-  }
-
-  // 2. Purchase success (matches /order, with extra gift rows if copiesToGift > 0)
-  if (copiesForMe > 0) {
-    return (
-      <main className="h-dvh min-h-[560px] overflow-y-auto flex flex-col md:flex-row gap-4 sm:gap-6 md:gap-10 items-center justify-center py-5 px-4 md:py-10 md:px-14">
-        <div className="w-full flex-1 min-h-0 md:flex-none flex items-center justify-center max-w-[180px] sm:max-w-[220px] md:max-w-[420px] lg:max-w-[480px] max-h-[28dvh] sm:max-h-[32dvh] md:max-h-[70dvh]">
-          <Image
-            src="/order.png"
-            alt="order"
-            width={1000}
-            height={1000}
-            className="w-auto h-auto max-w-full max-h-full object-contain"
-            priority
-          />
-        </div>
-
-        <div className="w-full md:max-w-149.5 shrink-0 flex flex-col items-center md:items-start gap-3 sm:gap-4 md:gap-5 text-center md:text-start">
-          <h2 className="text-dark text-[28px] md:text-[56px] font-fredoka font-bold leading-[110%]">
-            Thank you for your order.
-          </h2>
-
-          {customerEmail && (
-            <p className="text-dark font-manrope font-normal text-[15px] md:text-lg">
-              We&apos;ve sent a confirmation to{" "}
-              <span className="text-primary">{customerEmail}.</span>
-            </p>
-          )}
-
-          <div className="w-full bg-section rounded-xl flex flex-col py-2 px-5 gap-1">
-            <div className="w-full flex items-center justify-between py-3">
-              <h5 className="text-sm md:text-lg text-dark font-normal">
-                Order number
-              </h5>
-              <h4 className="text-sm md:text-lg text-dark font-semibold">
-                {displayReference}
-              </h4>
-            </div>
-
-            <div className="w-full flex items-center justify-between border-t border-[#00000014] py-3">
-              <h5 className="text-sm md:text-lg text-dark font-normal">
-                Copies
-              </h5>
-              <h4 className="text-sm md:text-lg text-dark font-semibold">
-                {copiesForMe}
-              </h4>
-            </div>
-
-            {copiesToGift > 0 && (
-              <>
-                <div className="w-full flex items-center justify-between border-t border-[#00000014] py-3">
-                  <h5 className="text-sm md:text-lg text-dark font-normal">
-                    Gifted copies
-                  </h5>
-                  <h4 className="text-sm md:text-lg text-dark font-semibold">
-                    {copiesToGift}
-                  </h4>
-                </div>
-
-                <div className="w-full flex items-center justify-between border-t border-[#00000014] py-3">
-                  <h5 className="text-sm md:text-lg text-dark font-normal">
-                    Goes to
-                  </h5>
-                  <h4 className="text-sm md:text-lg text-dark font-semibold">
-                    Girls or school libraries in need
-                  </h4>
-                </div>
-              </>
-            )}
-
-            <div className="w-full flex items-center justify-between border-t border-[#00000014] py-3">
-              <h5 className="text-sm md:text-lg text-dark font-normal">
-                Delivery
-              </h5>
-              <h4 className="text-sm md:text-lg text-dark font-semibold">
-                Within 7 working days
-              </h4>
-            </div>
-          </div>
-
-          <CustomButton href="/" className="w-full! md:w-fit! text-lg!">
-            Back to Tech Girls Squad
-          </CustomButton>
-
-          <p className="text-dark font-manrope font-normal text-[13px] md:text-base">
-            Need help?{" "}
-            <Link
-              target="_blank"
-              rel="noopener noreferrer"
-              href="mailto:techgirlssquad@tech4dev.com"
-              className="text-primary"
-            >
-              techgirlssquad@tech4dev.com
-            </Link>
-          </p>
-        </div>
-      </main>
-    );
-  }
-
-  // 3. Gift-only order (matches /order/gift)
-  return (
-    <main className="h-dvh min-h-[560px] overflow-y-auto flex flex-col md:flex-row gap-4 sm:gap-6 md:gap-10 items-center justify-center py-5 px-4 md:py-10 md:px-14">
-      <div className="w-full flex-1 min-h-0 md:flex-none flex items-center justify-center max-w-[180px] sm:max-w-[220px] md:max-w-[420px] lg:max-w-[480px] max-h-[28dvh] sm:max-h-[32dvh] md:max-h-[70dvh]">
-        <Image
-          src="/order-gift.png"
-          alt="order"
-          width={1000}
-          height={1000}
-          className="w-auto h-auto max-w-full max-h-full object-contain"
-          priority
+      <ResultLayout
+        image="/donation-success.png"
+        imageAlt=""
+        imageClassName="w-65 md:w-140 -mb-9 md:mb-0"
+        title="Thank you for backing the next volume!"
+      >
+        <SentTo email={customerEmail} />
+        <SummaryCard
+          rows={[
+            ["Reference", displayReference],
+            ["Amount", `₦${amountNaira.toLocaleString()}`],
+          ]}
         />
-      </div>
-
-      <div className="w-full md:max-w-149.5 shrink-0 flex flex-col items-center md:items-start gap-3 sm:gap-4 md:gap-5 text-center md:text-start">
-        <h2 className="text-dark text-[28px] md:text-[56px] font-fredoka font-bold leading-[110%]">
-          Thank you for your order.
-        </h2>
-
-        {customerEmail && (
-          <p className="text-dark font-manrope font-normal text-[15px] md:text-lg">
-            We&apos;ve sent a confirmation to{" "}
-            <span className="text-primary">{customerEmail}.</span>
-          </p>
-        )}
-
-        <div className="w-full bg-section rounded-xl flex flex-col py-2 px-5 gap-1">
-          <div className="w-full flex items-center justify-between py-3">
-            <h5 className="text-sm md:text-lg text-dark font-normal">
-              Order number
-            </h5>
-            <h4 className="text-sm md:text-lg text-dark font-semibold">
-              {displayReference}
-            </h4>
-          </div>
-
-          <div className="w-full flex items-center justify-between border-b border-t border-[#00000014] py-3">
-            <h5 className="text-sm md:text-lg text-dark font-normal">Copies</h5>
-            <h4 className="text-sm md:text-lg text-dark font-semibold">
-              {copiesToGift}
-            </h4>
-          </div>
-
-          <div className="w-full flex items-center justify-between py-3">
-            <h5 className="text-sm md:text-lg text-dark font-normal">
-              Goes to
-            </h5>
-            <h4 className="text-sm md:text-lg text-dark font-semibold">
-              Girls or school libraries in need
-            </h4>
-          </div>
-        </div>
-
-        <CustomButton href="/" className="w-full! md:w-fit! text-lg!">
-          Back to Tech Girls Squad
-        </CustomButton>
-
-        <p className="text-dark font-manrope font-normal text-[13px] md:text-base">
-          Need help?{" "}
-          <Link
-            target="_blank"
-            rel="noopener noreferrer"
-            href="mailto:techgirlssquad@tech4dev.com"
-            className="text-primary"
-          >
-            techgirlssquad@tech4dev.com
-          </Link>
+        <p className="mt-5 md:mt-6 font-manrope text-[15px] md:text-lg leading-[1.5] text-black opacity-80">
+          Your support helps us write the next volume and put it in more
+          girls&rsquo; hands.
         </p>
-      </div>
-    </main>
+        <BackAndHelp />
+      </ResultLayout>
+    );
+  }
+
+  // 2. Buy, with extra rows when copies were also gifted
+  if (copiesForMe > 0) {
+    const rows: [string, string | number][] = [
+      ["Order number", displayReference],
+      ["Copies", copiesForMe],
+    ];
+    if (copiesToGift > 0) {
+      rows.push(["Gifted copies", copiesToGift]);
+      rows.push(["Goes to", "Girls or school libraries in need"]);
+    }
+    rows.push(["Delivery", `Within ${dispatchDays} working days`]);
+
+    return (
+      <ResultLayout
+        image="/order.png"
+        imageAlt=""
+        imageClassName="w-47.5 md:w-103.5"
+        title="Thank you for your order!"
+      >
+        <SentTo email={customerEmail} />
+        <SummaryCard rows={rows} />
+        <BackAndHelp />
+      </ResultLayout>
+    );
+  }
+
+  // 3. Gift only
+  return (
+    <ResultLayout
+      image="/order-gift.png"
+      imageAlt=""
+      imageClassName="w-44.5 md:w-96 -translate-x-2.5 md:-translate-x-5 md:translate-y-2"
+      title="Thank you for your order!"
+    >
+      <SentTo email={customerEmail} />
+      <SummaryCard
+        rows={[
+          ["Order number", displayReference],
+          ["Gifted copies", copiesToGift],
+          ["Goes to", "Girls or school libraries in need"],
+        ]}
+      />
+      <BackAndHelp />
+    </ResultLayout>
   );
 }
 
