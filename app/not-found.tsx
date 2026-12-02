@@ -1,38 +1,22 @@
 import CustomButton from "@/components/UI/CustomButton";
-import Image from "next/image";
-import Link from "next/link";
+import ResultLayout from "@/components/UI/ResultLayout";
 
 
 
 
 export default function NotFound() {
     return (
-        <main className="min-h-screen flex flex-col md:flex-row gap-9 items-center justify-center py-8 px-4 md:p-16 ">
+        <ResultLayout
+            image="/not-found-image.png"
+            imageClassName="w-65 md:w-140"
+            title="Sorry, we couldn't find that page."
+        >
+            <p className="mt-3 font-manrope text-[15px] md:text-lg leading-[1.5] text-black opacity-80">
+                The link may be broken, or the page may have moved. Let's get you back to the story.</p>
 
-            <div className="w-full h-full max-w-65 md:max-w-169.5  " >
-                <Image
-                    src={"/not-found-image.png"}
-                    alt="not-found-image"
-                    width={1000}
-                    height={1000}
-                    className=" w-full object-center object-cover "
-                    priority
-                />
-            </div>
-
-            <div className=" w-full md:max-w-149.5 flex flex-col items-start gap-5 md:ap-8 " >
-                <h2 className="text-dark text-[28px] md:text-[56px] font-fredoka font-bold leading-[110%] " >Sorry, we couldn't find that page.</h2>
-
-                <p className="text-dark font-manrope font-normal text-[15px] md:text-lg " >
-                    The link may be broken, or the page may have moved. Let's get you back to the story.</p>
-
-                <Link href={"/"} className="w-full! md:w-fit!" >
-                    <CustomButton className="w-full! md:w-fit!  text-lg!" >
-                        Back to Tech Girls Squad
-                    </CustomButton>
-                </Link>
-            </div>
-
-        </main>
+            <CustomButton href="/" className="w-full! md:w-fit! mt-5 md:mt-6">
+                Back to Tech Girls Squad
+            </CustomButton>
+        </ResultLayout>
     );
 }

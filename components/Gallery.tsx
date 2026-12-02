@@ -68,163 +68,88 @@ export default function GallerySection() {
 
 
 
+    const openImage = (index: number) => {
+        setSelectedImage(images[index].id)
+        setShowImage(true)
+    }
+
+    // One photo in the mosaic. Index is the photo's position in the category.
+    const tile = (index: number, className: string, sizes: string) => (
+        <button
+            type="button"
+            onClick={() => openImage(index)}
+            aria-label={`Open photo ${index + 1} of ${images.length}`}
+            className={`w-full h-50 bg-gray-50 rounded-xl md:rounded-2xl relative overflow-hidden cursor-pointer group ${className}`}>
+            <Image
+                src={images[index].image_url}
+                alt=""
+                fill
+                sizes={sizes}
+                className="object-cover object-center group-hover:scale-105 duration-400 ease-in-out" />
+        </button>
+    )
+
+    const tabClasses = (active: boolean) => `flex-1 md:flex-none md:w-42.75 h-11 px-4 rounded-3xl flex items-center justify-center
+        font-manrope font-semibold text-base cursor-pointer whitespace-nowrap transition-all duration-200 ease-in-out
+        ${active ? "bg-background text-dark shadow-[0px_1px_3px_0px_#00000014]" : "text-foreground bg-transparent"}`
+
     return (
         <section
             id="gallery"
-            className="scroll-mt-20 px-6 md:px-10 py-10 md:py-20 flex flex-col items-center gap-6 md:gap-10 ">
+            className="scroll-mt-20 px-6 md:px-16 py-10 md:py-20 flex flex-col items-center gap-6 md:gap-10">
 
             {/* Heading */}
-            <div className="w-full flex flex-col md:flex-row items-center justify-between gap-6 md:gap-10 " >
-                <div className="space-y-4 max-w-186.5 " >
-                    <h2 className="font-fredoka text-2xl md:text-4xl  font-bold text-foreground leading-[1.18]">
+            <div className="w-full flex flex-col md:flex-row md:items-center justify-between gap-6 md:gap-10">
+                <div className="flex flex-col gap-4 max-w-186.5">
+                    <h2 className="font-fredoka text-2xl md:text-4xl font-bold text-[#232323] leading-[normal]">
                         A little look at our journey
                     </h2>
 
-                    <p className="font-manrope text-[#646464] text-base md:text-lg leading-relaxed">
+                    <p className="font-manrope text-[#646464] text-base md:text-lg tracking-[0.02em] leading-[1.5] md:leading-[normal]">
                         Special moments that capture the work, milestones and progress behind our journey.
                     </p>
                 </div>
 
-
-                <div className=" mr-auto md:mr-0 w-full md:w-fit
-                 bg-section
-                flex gap-1 md:gap-2.5
-                 items-center justify-between
-                  p-2 rounded-[28px] " >
+                <div className="w-full md:w-fit shrink-0 bg-section flex gap-1.5 items-center p-2 rounded-[28px]">
                     <button
+                        type="button"
+                        aria-pressed={category === "Advocacy Visits"}
                         onClick={() => handleCategoryChange("Advocacy Visits")}
-                        className={`
-                        py-2  px-4 md:px-6 rounded-3xl flex items-center justify-center  font-semibold text-base cursor-pointer
-                        duration-20 ease-in-out transition-all
-${category === "Advocacy Visits" ? "bg-background text-dark shadow-[0px_1px_3px_0px_#00000014] " : "text-foreground bg-transparent "}
-
-                        `} >
+                        className={tabClasses(category === "Advocacy Visits")}>
                         Advocacy Visits
                     </button>
 
-
                     <button
+                        type="button"
+                        aria-pressed={category === "Book Launch"}
                         onClick={() => handleCategoryChange("Book Launch")}
-                        className={`
-                        py-2  px-4 md:px-6 rounded-3xl flex items-center justify-center  font-semibold text-base cursor-pointer
-                        duration-200 ease-in-out transition-all
-                        ${category === "Book Launch" ? "bg-background text-dark shadow-[0px_1px_3px_0px_#00000014] " : "text-foreground bg-transparent"}
-                        `}>
+                        className={tabClasses(category === "Book Launch")}>
                         Book Launch
                     </button>
                 </div>
             </div>
 
-
-
-
-            {/* Images  */}
-
+            {/* Images: two columns on desktop, one stack on phones */}
             <div
                 ref={galleryRef}
-                className="w-full min-h-151.5 xl:min-h-175 grid grid-cols-1 md:grid-cols-4 grid-rows-12 md:grid-rows-5 gap-1.5 md:gap-2.5  " >
+                className="w-full grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
 
-
-                {/* 1st card  */}
-                <div
-                    onClick={() => {
-                        setSelectedImage(images[0].id)
-                        setShowImage(true)
-                    }}
-                    className="w-full bg-gray-50 h-50 md:h-full col-span-2 row-span-2 md:row-span-3 rounded-lg md:rounded-2xl relative overflow-hidden  cursor-pointer group " >
-                    <Image
-                        src={images[0].image_url}
-                        alt={images[0].category}
-                        fill
-                        priority
-                        className="object-cover object-center group-hover:scale-110 duration-400 ease-in-out " />
+                <div className="flex flex-col gap-3 md:gap-4">
+                    {tile(0, "md:h-82.5", "(min-width: 768px) 50vw, 100vw")}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
+                        {tile(2, "md:h-65", "(min-width: 768px) 25vw, 100vw")}
+                        {tile(3, "md:h-65", "(min-width: 768px) 25vw, 100vw")}
+                    </div>
                 </div>
 
-
-                {/* 2nd card */}
-                <div
-                    onClick={() => {
-                        setSelectedImage(images[1].id)
-                        setShowImage(true)
-                    }}
-                    className="w-full bg-gray-50 h-50 md:h-full col-span-2 row-span-2 rounded-lg md:rounded-2xl relative overflow-hidden  cursor-pointer group ">
-                    <Image
-                        src={images[1].image_url}
-                        alt={images[1].category}
-                        fill
-                        priority
-                        className="object-cover object-center group-hover:scale-110 duration-400 ease-in-out" />
+                <div className="flex flex-col gap-3 md:gap-4">
+                    {tile(1, "md:h-54", "(min-width: 768px) 50vw, 100vw")}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
+                        {tile(4, "md:h-93.5", "(min-width: 768px) 25vw, 100vw")}
+                        {tile(5, "md:h-93.5", "(min-width: 768px) 25vw, 100vw")}
+                    </div>
                 </div>
-
-
-
-                {/* 5th and 6th card */}
-                <div
-                    onClick={() => {
-                        setSelectedImage(images[4].id)
-                        setShowImage(true)
-                    }}
-                    className="w-full bg-gray-50 h-50 md:h-full col-span-2 md:col-span-1 row-span-2 md:row-span-3 rounded-lg md:rounded-2xl relative overflow-hidden  cursor-pointer group " >
-                    <Image
-                        src={images[4].image_url}
-                        alt={images[4].category}
-                        fill
-                        priority
-                        className="object-cover object-center group-hover:scale-110 duration-400 ease-in-out" />
-                </div>
-
-
-
-                <div
-                    onClick={() => {
-                        setSelectedImage(images[5].id)
-                        setShowImage(true)
-                    }}
-                    className="w-full bg-gray-50 h-50 md:h-full col-span-2 md:col-span-1 row-span-2 md:row-span-3 rounded-lg md:rounded-2xl relative overflow-hidden  cursor-pointer group " >
-
-                    <Image
-                        src={images[5].image_url}
-                        alt={images[5].category}
-                        fill
-                        priority
-                        className="object-cover object-center group-hover:scale-110 duration-400 ease-in-out" />
-
-                </div>
-
-
-
-                {/* 3rd and 4th card */}
-                <div
-                    onClick={() => {
-                        setSelectedImage(images[2].id)
-                        setShowImage(true)
-                    }}
-                    className="w-full bg-gray-50 h-50 md:h-full col-span-2 md:col-span-1 row-span-2 rounded-lg md:rounded-2xl relative overflow-hidden  cursor-pointer group " >
-                    <Image
-                        src={images[2].image_url}
-                        alt={images[2].category}
-                        fill
-                        priority
-                        className="object-cover object-center group-hover:scale-110 duration-400 ease-in-out" />
-                </div>
-
-                <div
-                    onClick={() => {
-                        setSelectedImage(images[3].id)
-                        setShowImage(true)
-                    }}
-                    className="w-full bg-gray-50 h-50 md:h-full col-span-2 md:col-span-1 row-span-2 rounded-lg md:rounded-2xl relative overflow-hidden  cursor-pointer group ">
-                    <Image
-                        src={images[3].image_url}
-                        alt={images[3].category}
-                        fill
-                        priority
-                        className="object-cover object-center group-hover:scale-110 duration-400 ease-in-out" />
-                </div>
-
             </div>
-
-
 
             {showImage && selectedImage !== null && (
                 <ImagePreviewer

@@ -23,58 +23,48 @@ export default function BringItToLifeCard({ data }: BringItToLifeCardProps) {
 
 
 
+    const linkClasses = "font-manrope font-semibold text-lg tracking-[0.36px] leading-[normal] flex items-center justify-start gap-2 text-dark group-hover:text-primary transition-colors cursor-pointer after:absolute after:inset-0 after:content-['']";
+
     return (
-        <div className="w-full max-w-80 md:max-w-104  bg-background md:h-111 flex flex-col items-start rounded-3xl
-         shadow-[0px_4px_4px_0px_#0000001A] overflow-hidden cursor-pointer
-         hover:scale-105 duration-200 ease-in-out group
-        "  >
+        <div className="relative w-full h-full md:h-107 bg-background flex flex-col items-start rounded-3xl
+         shadow-[0px_4px_4px_0px_#0000001A] overflow-hidden
+         transition-all duration-300 ease-out hover:-translate-y-4 hover:shadow-[0px_16px_32px_0px_#0000001F] group">
 
-            <div className="h-[47%] w-full overflow-hidden bg-dark" >
-
+            <div className="relative h-47.5 md:h-50 w-full shrink-0 overflow-hidden bg-dark">
                 <Image
                     src={data.image}
-                    alt={`image`}
-                    height={1500} width={1500}
-                    className=" h-full w-full object-center object-cover "
+                    alt=""
+                    fill
+                    sizes="(min-width: 1280px) 361px, (min-width: 768px) 50vw, 100vw"
+                    className={data.image_fit === "contain" ? "object-contain" : "object-cover object-center"}
                 />
-
             </div>
 
-
-            <div className="h-[53%] w-full flex items-center justify-center p-6  " >
-
-                <div className="w-full h-full flex flex-col gap-5 md:gap-2 items-start justify-between   " >
-                    <div>
-                        <h5 className="mb-3 text-black font-fredoka font-medium text-xl md:text-2xl " > {data.heading} </h5>
-                        <p className="font-normal text-sm md:text-base font-manrope " > {data.paragraph} </p>
-                    </div>
-
-                    {data.action === "partner" ? (
-                        <button
-                            type="button"
-                            onClick={handleCardClick}
-                            className="font-semibold font-manrope text-lg
-        flex items-center justify-start gap-2
-        group-hover:text-primary text-dark"
-                        >
-                            {data.link_text}
-                            <ArrowRight size={18} />
-                        </button>
-                    ) : (
-                        <Link
-                            href={data.path}
-                            className="font-semibold font-manrope text-lg
-        flex items-center justify-start gap-2
-        group-hover:text-primary text-dark"
-                        >
-                            {data.link_text}
-                            <ArrowRight size={18} />
-                        </Link>
-                    )}
+            <div className="w-full flex-1 flex flex-col items-start justify-between gap-5 px-6 pt-5 pb-6 md:pt-6 md:pb-8">
+                <div className="w-full flex flex-col gap-3">
+                    <h3 className="text-black font-fredoka font-medium text-xl md:text-2xl leading-[normal]">{data.heading}</h3>
+                    <p className="font-manrope font-normal text-dark-gray text-sm md:text-base leading-[1.5] md:leading-[normal] md:tracking-[0.32px]">{data.paragraph}</p>
                 </div>
 
+                {data.action === "partner" ? (
+                    <button
+                        type="button"
+                        onClick={handleCardClick}
+                        className={linkClasses}
+                    >
+                        {data.link_text}
+                        <ArrowRight size={24} strokeWidth={1.5} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-2" />
+                    </button>
+                ) : (
+                    <Link
+                        href={data.path}
+                        className={linkClasses}
+                    >
+                        {data.link_text}
+                        <ArrowRight size={24} strokeWidth={1.5} aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-2" />
+                    </Link>
+                )}
             </div>
-
 
         </div>
     )

@@ -1,5 +1,6 @@
 import axios from 'axios';
 import { getOrderByReference } from '@/lib/orders';
+import { DISPATCH_DAYS } from '@/lib/emailService';
 
 const PAYSTACK_SECRET = process.env.PAYSTACK_SECRET_KEY;
 const REFERENCE_RE = /^TGS-\d{6}-[A-Z0-9]{4}$/;
@@ -71,7 +72,8 @@ export async function GET(
       customer: data.customer?.email,
       copiesForMe,
       copiesToGift,
-      orderType
+      orderType,
+      dispatchDays: DISPATCH_DAYS
     });
   } catch (error) {
     const e = error as { response?: { data?: unknown }; message?: string };

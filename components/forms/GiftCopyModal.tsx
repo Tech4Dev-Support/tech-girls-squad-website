@@ -19,7 +19,6 @@ export default function GiftCopyModal({ isOpen, onClose }: GiftCopyModalProps) {
   const [numCopiesInput, setNumCopiesInput] = useState<string>("1");
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
   const [agreedPrivacy, setAgreedPrivacy] = useState(false);
 
   const numCopies = Math.max(1, parseInt(numCopiesInput, 10) || 1);
@@ -46,7 +45,6 @@ export default function GiftCopyModal({ isOpen, onClose }: GiftCopyModalProps) {
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       newErrors.email = "Invalid email address";
     }
-    if (!phone.trim()) newErrors.phone = "Enter a valid phone number";
     if (!agreedPrivacy) newErrors.privacy = "You must agree to the Privacy Policy";
 
     setErrors(newErrors);
@@ -62,7 +60,6 @@ export default function GiftCopyModal({ isOpen, onClose }: GiftCopyModalProps) {
     return initializePayment({
       fullName: fullName.trim(),
       email: email.trim(),
-      phone: phone.trim(),
       copiesToGift: Math.max(1, numCopies),
       consent: true,
       idempotencyKey,
@@ -113,32 +110,18 @@ export default function GiftCopyModal({ isOpen, onClose }: GiftCopyModalProps) {
           error={errors.fullName}
         />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <FormInput
-            label="Email Address"
-            required
-            type="email"
-            name="email"
-            value={email}
-            onChange={(e) => {
-              setEmail(e.target.value);
-              if (errors.email) setErrors((prev) => ({ ...prev, email: "" }));
-            }}
-            error={errors.email}
-          />
-          <FormInput
-            label="Phone No"
-            required
-            type="tel"
-            name="phone"
-            value={phone}
-            onChange={(e) => {
-              setPhone(e.target.value);
-              if (errors.phone) setErrors((prev) => ({ ...prev, phone: "" }));
-            }}
-            error={errors.phone}
-          />
-        </div>
+        <FormInput
+          label="Email Address"
+          required
+          type="email"
+          name="email"
+          value={email}
+          onChange={(e) => {
+            setEmail(e.target.value);
+            if (errors.email) setErrors((prev) => ({ ...prev, email: "" }));
+          }}
+          error={errors.email}
+        />
 
         {numCopies > 1 && (
           <div className="space-y-3 pt-6 text-sm sm:text-base font-medium font-manrope text-dark">

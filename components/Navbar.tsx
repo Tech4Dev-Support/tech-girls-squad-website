@@ -25,6 +25,30 @@ export default function Navbar() {
         };
     }, []);
 
+    // A section link (#about, #impact and so on) does nothing when that
+    // section is already in the address bar, so a second click on the same
+    // menu, card or footer link would not move the page. Scroll it ourselves.
+    useEffect(() => {
+        const onClick = (e: MouseEvent) => {
+            const link = (e.target as Element | null)?.closest?.('a[href^="#"]');
+            const id = link?.getAttribute("href")?.slice(1);
+            if (!id || window.location.hash !== `#${id}`) return;
+            document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+        };
+        document.addEventListener("click", onClick);
+        return () => document.removeEventListener("click", onClick);
+    }, []);
+
+    // Close the phone menu with the Escape key
+    useEffect(() => {
+        if (!showMobileMenu) return;
+        const onKey = (e: KeyboardEvent) => {
+            if (e.key === "Escape") setShowMobileMenu(false);
+        };
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+    }, [showMobileMenu]);
+
     // Prevent scrolling when the mobile navbar is open
     useEffect(() => {
         if (showMobileMenu) {
@@ -38,6 +62,9 @@ export default function Navbar() {
         };
     }, [showMobileMenu]);
 
+    // White over the hero and over the open menu, purple on the white bar
+    const barColour = scrolled && !showMobileMenu ? "bg-primary" : "bg-background";
+
     return (
         <>
             <nav
@@ -45,7 +72,7 @@ export default function Navbar() {
         w-full px-5 md:px-16 py-2.5 md:py-3.5
         flex items-center justify-between
         fixed top-0 left-0 transition-all duration-300 ease-in-out
-        ${scrolled ? "bg-background" : "bg-transparent"}
+        ${scrolled && !showMobileMenu ? "bg-background" : "bg-transparent"}
         z-50
     `}
             >
@@ -84,32 +111,29 @@ export default function Navbar() {
                 {/* Menu button */}
                 <button
                     onClick={() => setShowMobileMenu((prev) => !prev)}
+                    aria-label={showMobileMenu ? "Close menu" : "Open menu"}
+                    aria-expanded={showMobileMenu}
+                    aria-controls="mobile-menu"
                     className="relative z-60 flex h-8 w-8 items-center justify-center md:hidden cursor-pointer"
                 >
                     {/* Top / first bar */}
                     <span
-                        className={`absolute h-0.75 w-7 rounded-3xl
-            ${scrolled ? "bg-primary" : "bg-background"}
-            transition-transform duration-300
-            ${showMobileMenu ? "rotate-45" : "-translate-y-1.5"}
+                        className={`absolute h-0.5 rounded-3xl transition-all duration-300 ${barColour}
+            ${showMobileMenu ? "w-7 rotate-45" : "w-6 -translate-y-2"}
         `}
                     />
 
                     {/* Middle bar */}
                     <span
-                        className={`absolute h-0.75 w-7 rounded-3xl
-            ${scrolled ? "bg-primary" : "bg-background"}
-            transition-opacity duration-200
+                        className={`absolute h-0.5 w-6 rounded-3xl transition-opacity duration-200 ${barColour}
             ${showMobileMenu ? "opacity-0" : "opacity-100"}
         `}
                     />
 
                     {/* Bottom bar */}
                     <span
-                        className={`absolute h-0.75 w-7 rounded-3xl
-            ${scrolled ? "bg-primary" : "bg-background"}
-            transition-transform duration-300
-            ${showMobileMenu ? "-rotate-45" : "translate-y-1.5"}
+                        className={`absolute h-0.5 rounded-3xl transition-all duration-300 ${barColour}
+            ${showMobileMenu ? "w-7 -rotate-45" : "w-6 translate-y-2"}
         `}
                     />
                 </button>
@@ -120,40 +144,40 @@ export default function Navbar() {
 
 
             {/* overlay  */}
-            {showMobileMenu && <div className=" fixed inset-0 h-dvh w-full     z-21  bg-black/50" />}
+            {showMobileMenu && (
+                <div
+                    aria-hidden="true"
+                    onClick={() => setShowMobileMenu(false)}
+                    className="fixed inset-0 h-dvh w-full z-35 bg-black/50 md:hidden" />
+            )}
 
 
 
 
             {/* Mobile menu  */}
             < div
+                id="mobile-menu"
+                // While closed, keep the menu out of the keyboard's Tab order
+                inert={!showMobileMenu}
                 className={`
-        fixed top-0 left-0 w-full h-dvh z-40 md:hidden
-        transition-all duration-300 ease-in-out shadow-[0px_8px_24px_0px_#00000026]
+        fixed top-0 left-0 w-full z-40 md:hidden
+        transition-all duration-300 ease-in-out
         ${showMobileMenu
                         ? "translate-y-0 opacity-100 pointer-events-auto"
                         : "-translate-y-full opacity-0 pointer-events-none"
                     }
     `}
             >
-                <div className="
-        w-full bg-white mt-16.5 px-6 pt-2 pb-6
-        flex flex-col items-start justify-between
-        gap-6 h-fit
-    ">
-                    <ul className="w-full flex flex-col items-start gap-2">
+                <div className="w-full bg-white mt-16 px-6 pt-4 pb-9.5 flex flex-col items-start gap-6 h-fit shadow-[0px_8px_24px_0px_#00000026]">
+                    <ul className="w-full flex flex-col items-start">
                         {navlinks.map((link, i) => (
                             <li
-                                onClick={() => setShowMobileMenu(false)}
                                 key={i}
-                                className="   cursor-pointer
-                                border-b border-section w-full
-                                "
+                                className="w-full border-b border-section"
                             >
                                 <Link
-                                    className=" w-full block h-full text-lg font-normal font-manrope
-                                    py-4  text-black tracking-[2%]
-                                    "
+                                    onClick={() => setShowMobileMenu(false)}
+                                    className="w-full block py-4 font-manrope font-normal text-lg leading-[1.366] text-black"
                                     href={link.path}>
                                     {link.label}
                                 </Link>
@@ -166,7 +190,7 @@ export default function Navbar() {
                             setShowMobileMenu(false);
                             openModal("get-copy");
                         }}
-                        className="w-full! text-lg! mb-6"
+                        className="w-full!"
                         variant="primary"
                     >
                         Get Volume 1

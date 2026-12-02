@@ -39,6 +39,18 @@ export default function PartnerModal({ isOpen, onClose }: PartnerModalProps) {
   const countriesList = ["Nigeria"];
   const statesList = useMemo(() => Object.keys(nigeriaStatesLgas), []);
 
+  const resetForm = () => {
+    setFullName("");
+    setEmail("");
+    setPhone("");
+    setOrganization("");
+    setSelectedCountry("");
+    setSelectedState("");
+    setMessage("");
+    setAgreedPrivacy(false);
+    setErrors({});
+  };
+
   const validate = () => {
     const newErrors: Record<string, string> = {};
 
@@ -48,7 +60,8 @@ export default function PartnerModal({ isOpen, onClose }: PartnerModalProps) {
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       newErrors.email = "Invalid email address";
     }
-    if (!phone.trim()) newErrors.phone = "Enter a valid phone number";
+    const phoneDigits = phone.replace(/\D/g, "");
+    if (phoneDigits.length < 10 || phoneDigits.length > 15) newErrors.phone = "Enter a valid phone number";
     if (!selectedCountry) newErrors.country = "Please select a country";
     if (!selectedState) newErrors.state = "Please select a state";
     if (!message.trim()) newErrors.message = "Please enter a message";
@@ -74,6 +87,7 @@ export default function PartnerModal({ isOpen, onClose }: PartnerModalProps) {
     });
 
     if (res.ok) {
+      resetForm();
       setIsSubmitted(true);
     }
 

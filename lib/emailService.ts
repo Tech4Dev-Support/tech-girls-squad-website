@@ -15,7 +15,7 @@ function getResend(): Resend {
 
 const FROM = process.env.EMAIL_FROM as string;
 const ALERTS = process.env.EMAIL_ALERTS as string;
-const DISPATCH_DAYS = process.env.DISPATCH_DAYS || '5';
+export const DISPATCH_DAYS = process.env.DISPATCH_DAYS || '5';
 
 const firstName = (fullName = ''): string =>
   String(fullName ?? '').trim().split(/\s+/)[0] || 'there';
@@ -273,6 +273,52 @@ export async function sendPartnerEnquiry(params: {
     to: ALERTS,
     replyTo: email,
     subject: `New partnership enquiry · ${esc(subjectLabel)}`,
+    html
+  });
+}
+
+// 8. School enquiry confirmation (enquirer)
+export async function sendSchoolEnquiryConfirmation(params: {
+  to: string;
+  contactPerson?: string;
+  schoolName?: string;
+  numberOfCopies: number | string;
+}) {
+  const { to, contactPerson, schoolName, numberOfCopies } = params;
+  const copies = Number(numberOfCopies) === 1 ? 'copy' : 'copies';
+  const html = `
+    <p>Hi ${esc(firstName(contactPerson))},</p>
+    <p>Thank you for your interest in Tech Girls Squad for ${esc(schoolName)}.</p>
+    <p>We've received your enquiry for ${esc(numberOfCopies)} ${copies}, and our team will be in touch to arrange the next steps.</p>
+    <p>Any questions, just reply to this email.</p>
+    ${FOOTER}
+  `;
+  return getResend().emails.send({
+    from: FROM,
+    to,
+    replyTo: ALERTS,
+    subject: "We've received your school order enquiry",
+    html
+  });
+}
+
+// 9. Partnership enquiry confirmation (enquirer)
+export async function sendPartnerEnquiryConfirmation(params: {
+  to: string;
+  fullName?: string;
+}) {
+  const { to, fullName } = params;
+  const html = `
+    <p>Hi ${esc(firstName(fullName))},</p>
+    <p>Thank you for your interest in partnering with Tech Girls Squad. We've received your message, and our team will be in touch.</p>
+    <p>Any questions in the meantime, just reply to this email.</p>
+    ${FOOTER}
+  `;
+  return getResend().emails.send({
+    from: FROM,
+    to,
+    replyTo: ALERTS,
+    subject: 'Thank you for reaching out to Tech Girls Squad',
     html
   });
 }

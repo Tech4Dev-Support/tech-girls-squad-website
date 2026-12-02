@@ -26,40 +26,29 @@ export default function HelpCard({ data }: HelpCardProps) {
     };
 
     return (
-        <div
-            className=" h-63 md:h-79.25 w-full bg-background rounded-3xl
-         flex flex-col items-center justify-center
-        px-6 pt-11 pb-6 md:px-10 relative overflow-hidden "
-        >
-            <div className="w-full   flex flex-col items-center gap-6 md:gap-10.5 z-10  ">
-                <div className="space-y-2 md:space-y-8 ">
-                    <h4 className=" font-manrope text-dark font-bold text-xl md:text-2xl ">
-                        {" "}
-                        {data.heading}{" "}
-                    </h4>
-                    <p className=" text-sm md:text-base font-manrope text-foreground ">
-                        {" "}
-                        {data.content}{" "}
-                    </p>
-                </div>
-
-                <CustomButton
-                    onClick={handleCardClick}
-                    className="w-full text-lg! ">
-                    {data.buttonText}
-                </CustomButton>
-            </div>
+        <div className="relative h-63 lg:h-79.25 w-full bg-background rounded-3xl overflow-hidden
+            flex flex-col justify-between px-6 pt-11 pb-6 lg:px-8 lg:pt-12 lg:pb-12">
 
             <div
-                style={{
-                    backgroundColor: data.spotColor,
-                }}
-                className=" size-27.5 md:size-36 xl:size-50 rounded-full shrink-0 absolute
--top-11 -right-12
-md:-top-15 md:-right-15
-                xl:-top-26 xl:-right-15
-                 z-0 "
+                aria-hidden="true"
+                style={{ backgroundColor: data.spotColor }}
+                className="absolute rounded-full size-27.5 -top-10 -right-7.5 lg:size-50 lg:-top-24.75 lg:-right-16"
             />
+
+            <div className="relative z-10 flex flex-col gap-2 lg:gap-8">
+                <h3 className="font-fredoka font-semibold text-xl text-dark leading-[normal] lg:font-manrope lg:font-bold lg:text-2xl">
+                    {data.heading}
+                </h3>
+                <p className="font-manrope text-sm text-foreground leading-[1.5] lg:text-base lg:leading-[normal] lg:tracking-[0.02em]">
+                    {data.content}
+                </p>
+            </div>
+
+            <CustomButton
+                onClick={handleCardClick}
+                className="relative z-10 w-full">
+                {data.buttonText}
+            </CustomButton>
         </div>
     );
 }

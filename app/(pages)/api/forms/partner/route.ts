@@ -1,4 +1,4 @@
-import { sendPartnerEnquiry } from '@/lib/emailService';
+import { sendPartnerEnquiry, sendPartnerEnquiryConfirmation } from '@/lib/emailService';
 
 const str = (v: unknown): string => (typeof v === 'string' ? v.trim() : '');
 const isEmail = (v: string): boolean => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
@@ -32,6 +32,12 @@ export async function POST(request: Request) {
       country: str(body.country),
       message: str(body.message)
     });
+    // Confirmation to the enquirer. If it fails, the enquiry has still reached the team.
+    try {
+      await sendPartnerEnquiryConfirmation({ to: email, fullName: str(body.fullName) });
+    } catch (err) {
+      console.error('Partner enquiry confirmation failed:', (err as Error)?.message || err);
+    }
     return Response.json({ success: true });
   } catch (err) {
     console.error('Partner form failed:', (err as Error)?.message || err);
