@@ -10,7 +10,7 @@ export const ways_to_help_data: Ways_To_Help_interface[] = [
         spotColor: "#FFDAE8"
     },
     {
-        buttonText: "Gift a Copy",
+        buttonText: "Gift a Book",
         content: "For every book you gift, we place a copy in the hands of a girl or a school library that wouldn't otherwise have access.",
         heading: "Gift a copy · ₦5,000",
         spotColor: "#BBF0FF"
