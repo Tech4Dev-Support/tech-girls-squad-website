@@ -359,7 +359,7 @@ export default function GetCopyModal({ isOpen, onClose }: GetCopyModalProps) {
           required
           type="text"
           name="nearestLandmark"
-          placeholder="e.g. beside"
+          placeholder="e.g. Total Filling Station"
           value={nearestLandmark}
           onChange={(e) => {
             setNearestLandmark(e.target.value);
@@ -371,6 +371,7 @@ export default function GetCopyModal({ isOpen, onClose }: GetCopyModalProps) {
         <div className="pt-2">
           <FormToggle
             label="Gift a copy too?"
+            description="These copies go to girls or school libraries in need. To gift someone you know, choose “Someone else” above."
             checked={isGifted} 
             onChange={setIsGifted}
           />

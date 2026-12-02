@@ -14,7 +14,7 @@ export default function HelpCard({ data }: HelpCardProps) {
     const handleCardClick = () => {
         if (data.buttonText === "Get Volume 1") {
             openModal("get-copy");
-        } else if (data.buttonText === "Gift a Copy") {
+        } else if (data.buttonText === "Gift a Book") {
             openModal("gift-copy");
         } else if (data.buttonText === "Make a Donation") {
             openModal("donate");
