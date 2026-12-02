@@ -28,7 +28,7 @@ export default function Hero() {
 
 
     return (
-        <section className="w-full bg-background h-dvh relative "  >
+        <section className="w-full bg-background min-h-dvh relative"  >
 
             {/* 1. Static poster: small, loads fast, shown immediately */}
             <Image
@@ -64,7 +64,11 @@ export default function Hero() {
                 className="absolute inset-0 z-10 bg-black/20 md:bg-transparent md:bg-[linear-gradient(to_right,rgba(0,0,0,0.45),rgba(0,0,0,0.2)_55%,rgba(0,0,0,0))]"
             />
 
-            <div className="bg-[#00000080] h-full w-full absolute inset-0 z-10  flex flex-col items-start justify-center px-6 md:px-16   " >
+            <div aria-hidden="true" className="bg-[#00000080] absolute inset-0 z-10" />
+
+            {/* Content. The top padding keeps the heading clear of the menu bar,
+                so on short laptop screens the hero grows instead of sliding under it. */}
+            <div className="relative z-20 w-full min-h-dvh flex flex-col items-start justify-center px-6 md:px-16 pt-20 pb-20 md:pt-32.5 md:pb-27" >
 
 
                 <div className="w-full max-w-211 flex flex-col items-start gap-6 md:gap-8" >

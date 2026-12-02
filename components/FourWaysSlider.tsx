@@ -49,7 +49,7 @@ export default function FourWaysSlider() {
                     className="w-full"
                 >
                     {slides.map((data, index) => (
-                        <SwiperSlide key={index} className="w-[calc(100%-28px)]! md:w-80! lg:w-104! h-auto!">
+                        <SwiperSlide key={index} className="w-[calc(100%-28px)]! md:w-80! lg:w-104! xl:w-[min(416px,calc((100%-128px)/3))]! h-auto!">
                             <HelpCard data={data} />
                         </SwiperSlide>
                     ))}
