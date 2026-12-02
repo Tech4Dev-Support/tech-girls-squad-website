@@ -26,7 +26,7 @@ export default function HelpCard({ data }: HelpCardProps) {
     };
 
     return (
-        <div className="relative h-63 lg:h-79.25 w-full bg-background rounded-3xl overflow-hidden
+        <div className="relative h-full min-h-63 lg:min-h-79.25 w-full bg-background rounded-3xl overflow-hidden
             flex flex-col justify-between px-6 pt-11 pb-6 lg:px-8 lg:pt-12 lg:pb-12">
 
             <div
