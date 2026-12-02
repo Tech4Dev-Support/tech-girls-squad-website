@@ -42,7 +42,7 @@ export default function Footer() {
 
 
     const linkClasses = "w-fit text-left font-manrope font-semibold text-base text-background leading-[normal] whitespace-nowrap cursor-pointer hover:text-primary duration-200 ease-in-out transition-all"
-    const bottomText = "font-manrope font-normal text-sm lg:text-base tracking-[0.02em] leading-[normal] text-[#A5A5A5] lg:whitespace-nowrap"
+    const bottomText = "font-manrope font-normal text-sm lg:text-base xl:text-[length:clamp(14px,1.111vw,16px)] tracking-[0.02em] leading-[normal] text-[#A5A5A5] lg:whitespace-nowrap"
 
     return (
         <footer className="bg-dark pt-12 lg:pt-20 pb-8 lg:pb-16 flex flex-col gap-10 lg:gap-16">
@@ -140,7 +140,7 @@ export default function Footer() {
 
             {/* bottom section  */}
             <div className="mx-6 lg:mx-3.25 border-t-[0.5px] border-[#A5A5A5] pt-6 lg:pt-8
-                flex flex-col lg:flex-row lg:flex-wrap lg:items-center lg:justify-center gap-3 lg:gap-x-12.5 lg:gap-y-3">
+                flex flex-col lg:flex-row lg:flex-wrap xl:flex-nowrap lg:items-center lg:justify-center gap-3 lg:gap-x-12.5 xl:gap-x-[clamp(24px,3.472vw,50px)] lg:gap-y-3">
 
                 <p className={bottomText}>Expanding possibilities for African girls.</p>
 
