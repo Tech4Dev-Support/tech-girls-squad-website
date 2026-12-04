@@ -41,8 +41,8 @@ function SummaryCard({ rows }: { rows: [string, string | number][] }) {
           className={`w-full flex items-center justify-between gap-4 py-3 font-manrope text-sm md:text-lg leading-[1.5]
             ${i > 0 ? "border-t border-[#00000014]" : ""}`}
         >
-          <span className="text-black/65 font-normal">{label}</span>
-          <span className="text-black font-semibold text-end">{value}</span>
+          <span className="text-black/65 font-normal wrap-break-word">{label}</span>
+          <span className="text-black font-semibold text-end text-balance">{value}</span>
         </div>
       ))}
     </div>
@@ -263,21 +263,18 @@ function PaymentCallbackContent() {
     );
   }
 
-  // 2. Buy, with extra rows when copies were also gifted
+  // 2. Buy, with extra rows when copies were also gifted.
+  // Dispatch sits right under the copies it applies to; gifted copies have no timeline.
   if (copiesForMe > 0) {
     const rows: [string, string | number][] = [
-      ["Order number", displayReference],
-      ["Copies", copiesForMe],
+      ["Reference", displayReference],
+      [data.recipientName ? `Copies for ${data.recipientName}` : "Copies for you", copiesForMe],
+      ["Dispatch", `Within ${dispatchDays} working days`],
     ];
-    // Copies sent to someone the buyer knows
-    if (data.recipientName) {
-      rows.push(["Sending to", data.recipientName]);
-    }
     if (copiesToGift > 0) {
       rows.push(["Gifted copies", copiesToGift]);
-      rows.push(["Goes to", "Girls or school libraries in need"]);
+      rows.push(["Beneficiaries", "Girls or school libraries in need"]);
     }
-    rows.push(["Delivery", `Within ${dispatchDays} working days`]);
 
     return (
       <ResultLayout
@@ -304,9 +301,9 @@ function PaymentCallbackContent() {
       <SentTo email={customerEmail} />
       <SummaryCard
         rows={[
-          ["Order number", displayReference],
+          ["Reference", displayReference],
           ["Gifted copies", copiesToGift],
-          ["Goes to", "Girls or school libraries in need"],
+          ["Beneficiaries", "Girls or school libraries in need"],
         ]}
       />
       <BackAndHelp />
