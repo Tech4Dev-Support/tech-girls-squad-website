@@ -148,7 +148,7 @@ export default function SchoolModal({ isOpen, onClose }: SchoolModalProps) {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <FormInput
-            label="Email address"
+            label="Your email address"
             required
             type="email"
             name="email"
@@ -160,7 +160,7 @@ export default function SchoolModal({ isOpen, onClose }: SchoolModalProps) {
             error={errors.email}
           />
           <FormInput
-            label="Phone number"
+            label="Your phone number"
             required
             type="tel"
             name="phone"
