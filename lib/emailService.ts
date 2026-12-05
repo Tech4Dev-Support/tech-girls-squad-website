@@ -542,7 +542,7 @@ export async function sendSchoolEnquiry(params: {
           ['Role', role ? esc(role) : null],
           ['Email', mailto(email)],
           ['Phone', tel(phone)]
-        ]) + replyNote('school')
+        ]) + replyNote('sender')
       ) +
       (message ? box('Message', escLines(message)) : '') +
       endSpace
@@ -565,7 +565,7 @@ export async function sendSchoolEnquiry(params: {
     message && 'MESSAGE',
     message && message,
     P,
-    'Reply to this email to reach the school.'
+    'Reply to this email to reach the sender.'
   ]);
 
   return getResend().emails.send({
